@@ -1,0 +1,57 @@
+# Lean 4 / Lake build artifacts & fetched packages
+.lake/
+lean/.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+.elan/
+
+# Upstream reference clone (nested git repository; see lean/NOTICE.md)
+upstream/
+
+# Round 4 temporary preview and scratch outputs
+round4/tmp/
+round4/recheck-*/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# LaTeX build intermediates (keep paper/main.pdf, paper/fibres.pdf, round4/output/pdf/manuscript.pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+paper/*.log
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.bak

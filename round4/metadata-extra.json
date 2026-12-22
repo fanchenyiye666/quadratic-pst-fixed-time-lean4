@@ -1,0 +1,85 @@
+{
+  "queries": {
+    "zLiu": "https://zenodo.org/api/records/24995075",
+    "zB": "https://zenodo.org/api/records/23480937",
+    "zall": "https://zenodo.org/api/records?q=%22perfect%20state%20transfer%22&size=20",
+    "oa2": "https://api.openalex.org/works?filter=title.search:perfect%20state%20transfer&sort=publication_date:desc&per_page=25"
+  },
+  "results": {
+    "zLiu": [
+      200,
+      "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing",
+      "1.0",
+      null,
+      "The d-dimensional cube transfers a quantum state perfectly between opposite corners, but uses 2^d vertices to span distance d. We construct a connected, unweighted graph that achieves the same transfer distance with O(d^4) vertices and O(d^6) edges. We also construct, for every j &ge; 3, a connected graph on 4^j vertices whose average mixing matrix has rank exactly two. In these graphs the long-time distribution depends only on which of two layers contains the starting vertex. These constructions answer Problems 2.2 and 4.1 of Coutinho and Guo. Both results have been verified in Lean for the ordinary adjacency-matrix walk.",
+      [
+        [
+          "quantum-walks-paper-source.zip",
+          13076
+        ],
+        [
+          "quantum-walks.pdf",
+          127717
+        ]
+      ]
+    ],
+    "zB": [
+      200,
+      "On a question of Monterde, Pal and Kirkland about adjacency perfect state transfer in blow-up graphs with a matching",
+      "0.1.2",
+      null,
+      "This record contains a short preliminary note (TeX source and PDF), Python code and its output, on the question posed in Section 11 of H. Monterde, H. Pal and S. Kirkland, \"Laplacian quantum walks on blow-up graphs\" (Linear Algebra Appl., 2025, doi:10.1016/j.laa.2025.10.001; numbering of arXiv:2504.11585v1): whether their Theorem 10 (Laplacian perfect state transfer after adding a matching inside the copies of a vertex in the blow-up of n copies of a graph, n divisible by 4) holds for the adjacency matrix. The same question is Problem 10 in H. Monterde's PhD thesis \"Quantum pure state transfer\" (University of Manitoba, 2025).\nFor matchings whose edges join twin vertices of the blow-up and even n, the note proves that adjacency perfect state transfer between the ends a, b of an added edge forces the matching to cover every neighbour of a, and gives parity conditions on the uncovered vertices. Consequently a nonempty matching inside the copies of a single non-isolated vertex never gives adjacency perfect state transfer, for every graph and every even n. These results, and exact computations on small graphs supporting a conjecture that all sets of copies must be perfectly matched (finite computations only), are the parts claimed as new; a literature search in October 2026 found no earlier treatment of them, which does not establish that none exists.\nWhen every set of copies carries a perfect matching (a lexicographic product G[(n/2)K_2]), the note shows that for n divisible by 4",
+      [
+        [
+          "blowup_matching_adjacency.tex",
+          33468
+        ],
+        [
+          "code_and_output_v0.1.2.zip",
+          120992
+        ],
+        [
+          "README.md",
+          9121
+        ],
+        [
+          "blowup_matching_adjacency.pdf",
+          307155
+        ],
+        [
+          "CHANGELOG.md",
+          4585
+        ]
+      ]
+    ],
+    "zall": [
+      200,
+      [
+        "qiskitPSTcode: code for Perfect and peak state transfer on IBM quantum hardware",
+        "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing",
+        "Cayley graphs and state transfer: data and code",
+        "Data for: \"Perfect State Transfer of Mixed States and Purification in Central Spin Systems\"",
+        "Simulation code for four-sector Grover quantum walks on a multiedge path graph",
+        "Scripts for \"Quantum state transfer in zig-zag and dome spin chains: exact solutions and effective dynamics\"",
+        "OMEGA–RTR: The Reality Construct from First Principles",
+        "Odd-order graphs with Laplacian perfect state transfer",
+        "Verification archive for: Perfect state transfer from Hermitian weighing matrices: mixed Cayley graphs over groups with an abelian subgroup of index 2",
+        "On a question of Monterde, Pal and Kirkland about adjacency perfect state transfer in blow-up graphs with a matching",
+        "Reproducibility record: perfect state transfer on weighted trees and its tolerance budget",
+        "Perfect state transfer from a pair state to a plus state in unweighted graphs",
+        "Early state exclusion bounds for fourteen odd qubit chains",
+        "acloner: closed-form autonomous optimal phase-covariant cloners on spin networks (reproducibility package, v0.1.0)",
+        "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics",
+        "Clocks and the Transfer of Records — Conditional histories, delayed delivery and recognition",
+        "Exact Early State Exclusion Dichotomies and a Sharp Critical-Dimension Spectral-Clustering Phase Transition in Symmetric Quantum Spin Chains",
+        "MREG: Regional Representations, Composition, and Transformations of Graph Drawings",
+        "Arithmetic restrictions on Laplacian peak state transfer: odd complexity, a two-adic distance bound for trees, and trees of prime-power order",
+        "Laplacian peak state transfer in trees of radius at most two"
+      ]
+    ],
+    "oa2": [
+      429,
+      "{\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; rese"
+    ]
+  }
+}

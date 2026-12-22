@@ -1,0 +1,829 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[paper=a4paper,top=27mm,bottom=27mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{xcolor,microtype}
+\definecolor{ink}{HTML}{183945}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Quadratic-size graphs with first perfect state transfer at time pi/2},
+  pdfauthor={},
+  pdfsubject={Spectral graph theory; continuous-time quantum walks},
+  pdfkeywords={perfect state transfer, continuous-time quantum walk, unweighted graph, Krawtchouk path, formal verification}]{hyperref}
+\urlstyle{same}
+\makeatletter
+\def\ps@manuscript{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{ink}Quadratic-size graphs with first perfect state transfer at time $\pi/2$\hfil\thepage}\vskip 4pt\hrule height .35pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{manuscript}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Gprod}{\mathbin{\square}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\CCS}{Can\c{c}ado, Coutinho and Spier}
+\newcommand{\kfix}{3^{15}}
+\newcommand{\Z}{\mathbb{Z}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{teal}SPECTRAL GRAPH THEORY\enspace\textperiodcentered\enspace QUANTUM WALKS\hfill 23 DECEMBER 2026}\par
+\vspace{2pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{ink} Quadratic-size graphs with first perfect\\[3pt]
+state transfer at time \(\boldsymbol{\pi/2}\)\par}
+\vspace{12pt}
+\begin{abstract}
+For every integer $d\ge 2$ we construct a connected simple graph on $O(d^2)$
+vertices with two vertices at distance $d$ between which perfect state transfer
+occurs at time $\pi/2$ under the ordinary adjacency walk. No pair of vertices
+in the graph has perfect state transfer at an earlier positive time.
+This answers the prescribed-time question of \CCS.
+We adapt their binary construction to produce an odd multiple of the
+Krawtchouk path at every even distance. The main step is a ternary allocation
+lemma with an entry bound of $26$ and a contracting bound on layer size.
+A Cartesian product with a single edge gives the first-time assertion.
+The allocation lemma and the graph theorems are machine-checked in Lean~4.
+\end{abstract}
+\vspace{4pt}
+\noindent{\small\textbf{2020 Mathematics Subject Classification:} 05C50, 81P68.\par
+\noindent\textbf{Keywords:} perfect state transfer, continuous-time quantum walk, unweighted graph, Krawtchouk path, formal verification.}
+
+\section{The prescribed time}
+
+Let $A_G$ be the adjacency matrix of a finite simple undirected graph $G$.
+Throughout, every edge has weight one. Write $e_u$ for the coordinate vector
+at $u$ and $U_G(t)=\exp(-\ii t A_G)$, with $\ii^2=-1$.
+Perfect state transfer (PST) from $u$ to $v$ at time $t>0$ means that
+$U_G(t)e_u=\gamma e_v$ for a complex number $\gamma$ of modulus one.
+
+The $d$-cube transfers between its antipodes at time $\pi/2$, using $2^d$
+vertices \cite{christandl,godsil}. Kay \cite{kay} studied how much the
+graph can be reduced while retaining long-distance transfer.
+Coutinho and Guo \cite[Open Problem 2.2]{cg} asked for a polynomial-size
+family. Liu \cite{liu} gave a quartic bound. More recently, \CCS{}
+\cite[Theorem 1.1]{ccs} obtained the optimal quadratic order with a common
+transfer time $\pi/8192$. They asked in \cite[Section 7]{ccs} whether
+quadratic order is also possible at the specific time $\pi/2$.
+
+\begin{theorem}\label{thm:main}
+Put $k=\kfix$, $C_0=1+212k^2$ and $C=2C_0$.
+For each integer $d\ge2$ there is a connected simple graph $G_d$ with
+at most $C_0d^2$ vertices and vertices $u,v$ satisfying
+\[
+  \dist_{G_d}(u,v)=d,\qquad U_{G_d}(\pi/2)e_u=(-\ii)^d e_v.
+\]
+There is also a connected simple graph $T_d$ satisfying these two equalities
+and $\card{V(T_d)}\le Cd^2$, such that for every $0<t<\pi/2$, every
+$x,y\in V(T_d)$ and every $|\gamma|=1$,
+\[
+ U_{T_d}(t)e_x\ne\gamma e_y .
+\]
+\end{theorem}
+
+The lower bound of \cite[Theorem 1.1]{ccs} applies even when the time is
+free. Thus the minimum order is $\Theta(d^2)$ under either time requirement.
+Explicitly, $k=14\,348\,907$, \mbox{$C_0=43\,648\,920\,004\,065\,589$} and
+\mbox{$C=87\,297\,840\,008\,131\,178$}. These constants are large; their purpose is
+to keep every stage of the construction uniform in $d$.
+
+\section{Reduction to an odd scale}\label{sec:reduction}
+
+Let $J_d$ be the real symmetric matrix on $0,\ldots,d$ with nonzero entries
+only between consecutive indices, given by
+\[
+ (J_d)_{j-1,j}=(J_d)_{j,j-1}=\sqrt{j(d+1-j)}.
+\]
+The following formulation of the path calculation in
+\cite[Proposition 2.1]{ccs} uses integer weights on vertices.
+These weights describe an invariant subspace of the adjacency matrix.
+
+\begin{lemma}\label{lem:walk}
+Suppose a finite simple graph $G$ is partitioned into ranks $V_0,\ldots,V_d$,
+edges only join consecutive ranks, $V_0=\{u\}$ and $V_d=\{v\}$. Suppose positive
+weights $w_x$, with $w_u=w_v$, satisfy, for $x\in V_j$,
+\begin{equation}\label{eq:local}
+ \sum_{y\sim x,\ y\in V_{j-1}}w_y=k j w_x,\qquad
+ \sum_{y\sim x,\ y\in V_{j+1}}w_y=k(d-j)w_x
+\end{equation}
+for some $k>0$, with empty sums at the boundaries.
+Then $G$ is connected, $\dist_G(u,v)=d$ and
+\begin{equation}\label{eq:trajectory}
+ (U_G(t)e_u)_x=\frac{w_x}{w_u}(-\ii\sin kt)^j(\cos kt)^{d-j}
+ \qquad (x\in V_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sums in \eqref{eq:local} are positive whenever the corresponding
+rank exists. Every vertex therefore has a descending path to $u$ and an
+ascending path to $v$. Each step changes rank by one, proving the distance
+claim. Put $X=-\ii\sin kt$ and $Y=\cos kt$. Then $X'=-\ii kY$ and
+$Y'=-\ii kX$. Differentiating $w_x X^j Y^{d-j}/w_u$ gives $-\ii$ times
+the sum of the expressions at the neighbours of $x$, by \eqref{eq:local}.
+Terms with zero coefficient are omitted before differentiating at the
+boundary ranks. At time zero these expressions give $e_u$. Uniqueness for
+the linear differential equation proves \eqref{eq:trajectory}.
+\end{proof}
+
+For the quotient interpretation put $b_j^2=\sum_{x\in V_j}w_x^2$ with
+$b_j>0$. Summing $w_xw_y$ over edges between consecutive ranks gives
+$j b_j^2=(d+1-j)b_{j-1}^2$. If column $j$ of $S$ is $w/b_j$ on $V_j$
+and zero elsewhere, then $S\tr S=I$ and $A_G S=S(kJ_d)$ by
+\eqref{eq:local}. The latter identity gives invariance. A compression
+identity alone would not justify the evolution formula.
+
+For the scale $4096$ of \cite{ccs} the endpoint amplitude at $\pi/2$
+vanishes. Any odd integer scale suffices for transfer at that time.
+In particular $k=\kfix\equiv3\pmod4$, so $\sin(k\pi/2)=-1$.
+For even $d$ the phase is then $\ii^d=(-\ii)^d$.
+The first positive transfer time for this pair is $\pi/(2k)$, by the
+modulus of the $j=d$ entry of \eqref{eq:trajectory}.
+
+\begin{proposition}\label{prop:even}
+For each even $d\ge2$ there is a simple graph $H_d$ as in
+Lemma~\ref{lem:walk}, with $k=\kfix$ and at most
+$2+106k^2d(d-1)$ vertices.
+\end{proposition}
+
+We prove the proposition in Section~\ref{sec:assembly} using the
+interface lemma below. We first explain how it gives both time assertions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:even}]
+Label the vertices of $K_2$ by $\{0,1\}$.
+The Cartesian product $G\Gprod K_2$ doubles the order and preserves
+connectedness. Distances add because every step changes one coordinate,
+and shortest walks in the two coordinates can be concatenated. With $X_2$
+the adjacency matrix of $K_2$, the product adjacency matrix is
+$A_G\otimes I_2+I\otimes X_2$. The summands commute. Hence
+\begin{equation}\label{eq:product}
+ U_{G\Gprod K_2}(t)=U_G(t)\otimes
+ \begin{pmatrix}\cos t&-\ii\sin t\\-\ii\sin t&\cos t\end{pmatrix}
+\end{equation}
+as in \cite[Lemma 4.2]{godsil}. At $\pi/2$ this moves the second
+coordinate to the opposite copy and contributes the phase $-\ii$.
+
+For even $d$ take $G_d=H_d$. For odd $d\ge3$ take
+$G_d=H_{d-1}\Gprod K_2$, choosing the two endpoints in opposite copies.
+The required phase and distance follow. The respective orders are at most
+$2+106k^2d(d-1)$ and $4+212k^2(d-1)(d-2)$, both at most $C_0d^2$.
+
+Take $T_2=K_2\Gprod K_2$ with opposite corners $(0,0)$ and $(1,1)$, which
+has distance $2$, phase $(-\ii)^2$ at $\pi/2$, and order $4\le 4C$.
+For $d\ge3$ put $T_d=G_{d-1}\Gprod K_2$, again choosing opposite copies.
+The order for $d\ge3$ is at most $2C_0(d-1)^2<2C_0d^2=Cd^2$. This uses at
+most two single-edge factors in total. For $0<t<\pi/2$ both entries of
+either column of the second factor in \eqref{eq:product} are nonzero. If
+the product state from $(x,a)$ were supported only at $(y,b)$, its zero
+entry at $(y,1-b)$ would force $(U_G(t)e_x)_y=0$. The proposed target
+entry would then vanish as well. This excludes every earlier transfer,
+including a return to the starting vertex.
+\end{proof}
+
+The remaining task is to construct the even graphs. We use the
+layer arithmetic, exchange argument and fibre construction of
+\cite[Sections 3 and 4]{ccs}. The change of base entails two nontrivial
+checks. A forced residue can consume two tokens per row, and a correction
+can require two triples at a single denomination. We must control the
+simultaneous cost of these choices and still leave enough objects for
+three-way merges at the largest column value.
+
+\section{An interface and the graph it produces}\label{sec:assembly}
+
+Fix an even distance $d=2m\ge2$ and set
+\[
+ s=3^{12},\qquad \rho=s/9,\qquad M=s^2d,\qquad
+ Q_j=81\rho^{2j}\binom dj\quad(1\le j\le m).
+\]
+In particular $Q_1=M$. Call a vector $f$ \emph{admissible at rank $j$}
+if $\|f\|_2^2=Q_j$ and its entries have the following form. For some
+integer $K\ge0$, all entries belong to $\{1,3,\ldots,3^K\}$, where the set
+means all powers $3^a$ with $0\le a\le K$. Write $F=3^K$ and $c_w$ for
+the multiplicity of the value $w$. We require
+\begin{equation}\label{eq:mult}
+  s\le c_w\le 81M \quad(1\le w\le F),\qquad c_F\ge M.
+\end{equation}
+In ranges of denominations such as \eqref{eq:mult}, only nonnegative
+integer powers of three are considered. Write $N(f)$ for the number of
+entries of $f$.
+
+\begin{lemma}[Ternary interface]\label{lem:link}
+Let $2\le i\le m$, and put
+\[
+   \alpha=9i,\qquad \beta=(s^2/9)(d+1-i).
+\]
+For every $f$ admissible at rank $i-1$, there exist $g$ admissible at
+rank $i$ and an $N(f)\times N(g)$ matrix $D$ with entries in
+$\{0,\ldots,26\}$ such that
+\begin{equation}\label{eq:link}
+             D\tr f=\alpha g,\qquad Dg=\beta f .
+\end{equation}
+If $\max g=3^H$, the choices can be made with
+\begin{equation}\label{eq:width}
+ H\le12d,\qquad
+ N(g)\le \tfrac29 N(f)+(s+9)H+81M .
+\end{equation}
+\end{lemma}
+
+The input of Lemma~\ref{lem:link} need not arise from an earlier step.
+In particular its length is not assumed to be $O(d)$. The proof uses only
+$2\le i$ and $2i\le d$, without requiring $d$ to be even. This is the
+ternary counterpart of \cite[Lemma 3.1]{ccs}. We give its proof in
+Sections~\ref{sec:prep}--\ref{sec:top}.
+
+\subsection{Integer links and reflection}
+
+\begin{proof}[Proof of Proposition~\ref{prop:even} assuming Lemma~\ref{lem:link}]
+Begin with a single vertex of rank zero, let $f_1$ be the vector of $M$
+ones, and take $D_1$ to be the row of $M$ ones. Then $f_1$ is admissible.
+For $2\le i\le m$ use the lemma to obtain $f_i$ and $D_i$ from $f_{i-1}$.
+Since
+\[
+ \frac{2\cdot106}{9}+81+\frac{12(s+9)}{s^2}<106 ,
+\]
+induction from $N(f_1)=M$ gives $N(f_i)\le106M$ for every $i\le m$.
+
+Give the first vertex weight $w_0=s\rho^m$ and the vertices of rank $i$
+the weights $w_i=\rho^{m+1-i}f_i$. The two block sums are
+\begin{equation}\label{eq:scaled}
+  D_i\tr w_{i-1}=s i\,w_i,\qquad
+  D_i w_i=s(d+1-i)w_{i-1}.
+\end{equation}
+For $i=1$ this uses $M=s^2d$. For $i\ge2$ the two coefficients follow
+from $\rho\alpha=si$ and $\beta/\rho=s(d+1-i)$.
+Reflect the ranks about $m$, keeping a single copy of rank $m$ and
+making disjoint copies of the other ranks. For $i>m$ put
+$w_i=w_{d-i}$ in the copied coordinates and $D_i=D_{d+1-i}\tr$.
+Then \eqref{eq:scaled} still holds. In the case $d=2$ the construction
+so far consists of two stars sharing their leaves.
+
+\smallskip
+\noindent\textit{Replacing multiplicities by simple edges.}
+Each entry $c$ of $D_i$ represents an edge multiplicity between adjacent
+ranks. We use the cyclic fibre construction of \cite[Lemma 4.1]{ccs}
+with $q=27$. Replace each interior vertex by a fibre labelled by
+$\Z/q^2\Z$. For two interior fibres joined with multiplicity $c$,
+connect labels $a,b$ if
+\begin{equation}\label{eq:fibre}
+        (a+b)\bmod q^2 < qc .
+\end{equation}
+The remainder is taken in $\{0,\ldots,q^2-1\}$. This is a simple
+bipartite block of degree $qc$ on both sides, since $c\le26<q$.
+Keep the endpoints single. Each positive entry incident with an
+endpoint is one, and that endpoint is joined to the whole opposite fibre.
+There is no edge joining the two endpoints. Thus all edges are simple
+and unweighted; see Figure~\ref{fig:fibres}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{fibres.pdf}
+\caption{An illustrative block with $q=3$ in \eqref{eq:fibre}.
+For multiplicity two, every row and column has six neighbours.
+At an endpoint one vertex sees the full fibre. The proof uses $q=27$.}\label{fig:fibres}
+\end{figure}
+
+Give each interior copy its original vertex weight, and multiply both
+endpoint weights by $q$. In a sum at an interior vertex, an interior
+neighbour of multiplicity $c$ now contributes $qc$ copies of its weight.
+An endpoint contributes $q$ times its original weight. At the endpoint
+itself the neighbour sum is multiplied by $q^2$, and its own weight
+by $q$. Consequently \eqref{eq:scaled} gives \eqref{eq:local} with
+$k=qs=\kfix$ at every vertex, including both endpoints. Their weights
+are equal. Finally the order is bounded by
+\[
+   2+(d-1)q^2\,106M=2+106k^2d(d-1).
+\]
+This proves the proposition.
+\end{proof}
+
+\section{Setting up the ternary allocation}\label{sec:prep}
+
+We now prove Lemma~\ref{lem:link}. Fix $i$ and $f$ as in that lemma.
+A row $v$ has denomination $w=f_v$. A column with value $b$ represents
+an entry $g_y=b$. Placing a token from row $v$ into column $y$ adds $w$
+to the load of that column and costs row $v$ exactly $b$. Thus we must
+give every column load $\alpha b$ and exhaust the budget $\beta w$
+of every row. The entry $D_{vy}$ counts the tokens placed there.
+
+\subsection{The largest column value}
+The binomial ratio and the bounds on $i$ give
+\begin{equation}\label{eq:params}
+  \alpha Q_i=\beta Q_{i-1},\qquad
+  \alpha\beta=s^2i(d+1-i),\qquad
+  \beta\ge M/18,\qquad 3\mid\beta .
+\end{equation}
+By \eqref{eq:mult},
+\[
+ MF^2\le Q_{i-1}\le81M\sum_{w\le F}w^2
+       <\tfrac98\,81MF^2.
+\]
+Let $B=3^H$ be the unique power of three satisfying
+\begin{equation}\label{eq:top}
+             9MB^2\le Q_i<81MB^2.
+\end{equation}
+Indeed, adjacent half-open intervals meet at their endpoints, and
+$Q_i\ge \rho^2 M>9M$ since $\sqrt{\beta/\alpha}=\rho\sqrt{(d+1-i)/i}\ge\rho$
+and $Q_{i-1}\ge M$, so $H\ge0$. Writing $\lambda=\sqrt{\beta/\alpha}$, we have
+\[
+       \lambda/9 < B/F < (9/\sqrt 8)\lambda<9\lambda .
+\]
+Since $\lambda/9\ge\rho/9>1$, we obtain $B>F$, so $H\ge1$ and $F$ divides $B$.
+Set
+\[
+            h=\alpha B/F,\qquad p=\beta F/B .
+\]
+Only $h$ is required to be an integer. Both parameters lie between
+$\sqrt{\alpha\beta}/9$ and $9\sqrt{\alpha\beta}$; since
+$s\le\sqrt{\alpha\beta}=s\sqrt{i(d+1-i)}\le sd=M/s$, we obtain
+\begin{equation}\label{eq:hp}
+       s/9 \le h,p\le 9M/s .
+\end{equation}
+
+\subsection{What must be preserved}
+Process $b=1,3,\ldots,B/3$ in increasing order, then deal with $B$
+separately. Let $n_a$ count columns already made at value $a$ and
+$r_{v,a}$ count all tokens sent by row $v$ at that value. At the
+start of the stage with value $b$ put
+\[
+ R=Q_i-\sum_{a<b} n_a a^2,\qquad
+ P_v=\frac{\beta f_v-\sum_{a<b}a r_{v,a}}{b}.
+\]
+We maintain
+\begin{equation}\label{eq:invariant}
+ P_v\in\Z_{\ge0},\qquad R>0,\qquad b^2\mid R,\qquad
+ b\sum_v P_v f_v=\alpha R .
+\end{equation}
+These hold initially by \eqref{eq:params}. A row has $P_v$ available
+tokens at this stage. Reserve $t_v=P_v\bmod 3$ compulsory tokens, and
+split the rest into triples within the row. Using the compulsory tokens
+and some whole triples in each row will leave an integer stock at $3b$.
+In contrast, the squared norm requires a congruence modulo nine.
+
+At each completed stage $a<B$ we require exact column loads, at most
+$26$ tokens per matrix entry, and zero use of row $v$ if
+$9w>\alpha a$. In addition, the following bounds refer to the total
+use of a row at that stage.
+\begin{equation}\label{eq:history}
+\begin{array}{ll}
+ r_{v,a}\le M/1000 & w<F,\quad a\le w,\\
+ r_{v,a}\le 8 & w<F,\quad a>w,\quad \beta w/a\ge 27,\\
+ r_{v,a}\le 26 & w<F,\quad a>w,\quad \beta w/a<27,\\
+ r_{v,a}<500 & w=F .
+\end{array}
+\end{equation}
+We will use \eqref{eq:history} only for stages already completed.
+
+\subsection{Choosing the number of columns}
+For $b<B$ define
+\[
+ L=\alpha b,\qquad u=\min(b,F),\qquad
+ W=\max\{3^j:j\in\Z_{\ge0},\ 3^j\le\min(F,L/9)\}.
+\]
+Here $u\le W$ because $L/9=ib$. A denomination is eligible exactly when
+$w\le W$. We claim
+\begin{equation}\label{eq:force}
+                  t_v\ne0 \quad\Longrightarrow\quad 27w\le L.
+\end{equation}
+At $b=1$ all stocks are divisible by three. Otherwise, if $w>L/27$,
+the row was ineligible at $b/3$ and every earlier stage, so its budget
+is untouched. Now $w>ib/3\ge 2b/3$. The spacing of powers of three
+forces $w\ge b$, hence $b\mid w$. Then $P_v=\beta w/b$ is divisible
+by three. In particular a row first becoming eligible has no compulsory
+tokens at that stage.
+
+Put $T=\sum_v t_v f_v$. For $z>0$ the sum of all denominations up to $z$
+is less than $3z/2$, including the case $z<1$. Using $t_v\le 2$ and
+\eqref{eq:mult} with cutoffs $L/27$ and $F$ gives
+\begin{equation}\label{eq:T}
+               T<9ML,\qquad T<243MF .
+\end{equation}
+Take $n_b$ to be the least integer at least $s+2T/L$ that is congruent
+to $R/b^2$ modulo nine. Thus
+\begin{equation}\label{eq:nb}
+ s+2T/L\le n_b <s+9+2T/L<19M ,
+\end{equation}
+since $s+9<M$. The choice is made before allocating the tokens.
+Even including this request, the squared norm used by any initial
+segment of lower stages is less than
+\[
+     19M\sum_{a<B}a^2=19M(B^2-1)/8 .
+\]
+By \eqref{eq:top} more than $(53/8)MB^2$ remains. In particular
+there is enough squared norm for the requested stage. Row-by-row
+affordability still needs proof.
+
+\section{Filling the lower columns}\label{sec:lower}
+
+We construct one block of $n_b$ columns of value $b<B$. The proof
+separates the rows with $w<u$ from all rows used for the final fill.
+In particular, the availability estimate for the correction step depends
+only on the history at the start of the stage.
+
+\subsection{Small denominations and correction}
+Suppose $w<u$, equivalently $w<F$ and $w<b$. Write $x=\beta w/b$.
+If $x\ge27$, every intermediate stage $w<a<b$ already satisfied
+$\beta w/a\ge27$. At stages $a\le w$ the total cost to this row was
+at most
+\[
+  \frac M{1000}\sum_{a\le w}a < \frac{3Mw}{2000}<\frac{\beta w}{8}.
+\]
+At stages $w<a<b$ its cost was at most $8\sum_{a<b}a=4(b-1)$.
+Thus, before choosing anything at $b$,
+\begin{equation}\label{eq:stock}
+ \begin{cases}
+ P_v\ge 7x/8-4\ge x/2, & x\ge27,\\
+ P_v\le26, & x<27 .
+ \end{cases}
+\end{equation}
+The second line uses integrality and $P_v\le x$. The same estimates
+hold on reaching $b=B$, with $u=F$.
+
+We recall the elementary selection argument behind
+\cite[Lemma 3.2]{ccs}, here for powers of three.
+
+\begin{lemma}\label{lem:coins}
+Suppose finitely many coins have values that are powers of three
+dividing $U$, itself a power of three. Let their total be $V$. If
+$0\le y\le V$ and $y\equiv V\pmod U$, descending greedy selection
+attains the integer target $y$ exactly.
+\end{lemma}
+\begin{proof}
+At denomination $z$, the remaining target is nonnegative, at most
+the remaining total, and congruent to it modulo $z$. Take as many
+coins of value $z$ as the target permits. If all are taken, the
+inequality is preserved by subtraction. Otherwise the new target
+is less than $z$ and the remaining total in strictly smaller coins
+is congruent to it modulo $z$, hence at least as large. In either
+case the congruence persists modulo $z/3$ when $z>1$. At $z=1$ the
+remaining target is zero. Missing denominations cause no change.
+\end{proof}
+
+For $w<u$, regard each available triple from a row of denomination
+$w$ as a coin of value $w$, although its actual load is $3w$. Set
+\[
+      V=\sum_{v:\, f_v<u}\floor{P_v/3} f_v,\qquad y=V\bmod u.
+\]
+Use Lemma~\ref{lem:coins} with $U=u$ to select triples of total coin
+value $y$. For $u=1$ the selection is empty.
+
+Consider any $w<u$ with $\beta w/b\ge27$. Every denomination
+$z$ from $w$ through $u/3$ has a row by \eqref{eq:mult}; since
+$\beta z/b\ge\beta w/b\ge27$, \eqref{eq:stock} gives $P_v\ge 27/2>6$,
+so even one such row provides at least two distinct triples.
+The target starts below $u$. At each of these denominations
+the target on arrival is below $3z$, so taking at most two triples
+reduces it below $z$. Induction down to $w$ shows that at most two
+triples of denomination $w$ are selected in total. With its compulsory
+tokens, any one such row contributes at most $2+3\cdot2=8$ tokens.
+For $\beta w/b<27$ we only select from stock, so the entire contribution
+of the row is at most $26$. These rows with $w<u$ make no further
+contribution at this stage.
+
+\subsection{Placing the selected tokens}
+
+Take all compulsory tokens and all tokens of the selected triples,
+retaining their row labels. Their total load $T+3y$ is divisible
+by $3u$. To see this, the entire stock has load
+$\alpha R/b=L(R/b^2)$, divisible by $3u$. The unselected triples
+below $u$ have load $3(V-y)$, and each remaining triple at or above
+$u$ has load divisible by $3u$. This argument does not require $T$
+on its own to be divisible by $3u$.
+
+Set aside each selected token of weight greater than $u$ as an
+individual package. Every such token is compulsory (selected triples
+have weight below $u$), and $u=\min(b,F)<w\le F$ forces $u=b$, so its
+weight is a multiple of $3u$ and at most $L/27$ by \eqref{eq:force}.
+The rest have weights dividing $3u$, with total divisible by $3u$.
+Repeated application of Lemma~\ref{lem:coins} (extracting target $3u$
+until the remaining total is zero) partitions them into packages of
+weight $3u$. Only the number used from each row has to agree modulo
+three, so the tokens of a selected triple may be placed in different
+columns. Every package weighs at most $L/6$, since $L=9ib\ge18u$.
+Moreover,
+\[
+              T+3y<T+3u\le T+L/6<n_bL/2
+\]
+by \eqref{eq:nb}. Place packages successively into a least loaded
+column. Because the total weight of all packages is less than $n_bL/2$,
+the minimum load before each placement is less than $L/2$, and adding a
+package of weight at most $L/6$ keeps the load below $2L/3<L$. Each
+remaining capacity is a nonnegative multiple of $3u$.
+
+\subsection{Requesting and paying for the final fill}
+
+For each column expand its remaining capacity greedily in loads
+$3W,3(W/3),\ldots,3u$. This fills the capacity exactly. A term of
+load $3z$ requests one triple from denomination $z$. Below the
+largest denomination the preceding remainder is less than $9z$,
+so at most two triples are requested per column. If $W<F$, its
+maximality gives $L<27W$, hence at most eight triples of denomination
+$W$ are requested per column. Thus every denomination below $F$
+has at most eight requests in any column.
+
+For each $w\ge u$ list its $c_w$ rows cyclically. Process the columns
+in order, assigning consecutive requests to consecutive rows and
+continuing the same cycle from one column to the next. If $A_w$
+triples of this denomination are requested, each row receives at most
+$\ceil{A_w/c_w}$ requests. This specifies row labels provisionally.
+We check stock before committing the tokens.
+
+\paragraph{Rows with $u\le w<F$.}
+Since $u=\min(b,F)$ and $w<F$, we have $u=b\le w$. If $w>W$, the row is
+ineligible and receives neither compulsory tokens nor fill requests.
+Otherwise, counting compulsory tokens, the proposed use per row is bounded by
+\begin{equation}\label{eq:minor}
+ 2+3\ceil{\frac{8\cdot19M}{s}}\le 5+\frac{456M}{s}<M/1000 .
+\end{equation}
+Indeed $M\ge2s^2$ and $5/(2s^2)+456/s<1/1000$. Including this request,
+the cost is at most $(M/1000)\sum_{a\le w}a<\beta w/8$.
+Thus it is affordable. Even if a single row supplied all the triples
+of this denomination in one column, its entry there would be at most
+$2+3\cdot8=26$.
+
+\paragraph{Rows with $w=F$.}
+The largest denomination need not satisfy the eight-request bound.
+Instead $A_F\le n_bL/(3F)$. Since $c_F\ge M$ and $L\le hF/3$,
+\eqref{eq:nb}, \eqref{eq:hp} and \eqref{eq:T} give
+\begin{align*}
+ 2+3\ceil{\frac{A_F}{c_F}}
+ &\le 5+\frac{n_bL}{FM}
+ <5+\frac{(s+9)h}{3M}+\frac{2T}{FM}\\
+ &< 5+\frac{3(s+9)}s+486 <500 .
+\end{align*}
+Previous stages cost at most $500\sum_{a<b}a=250(b-1)$.
+Hence $P_v\ge p-250\ge s/9-250>500$ and the request fits.
+In a single column there are at most
+$L/(3F)\le h/9\le M/s<c_F$ requests. As they form one consecutive
+segment of the cycle, a row is used at most once for this fill in
+that column. Its entry is at most five, including compulsory tokens.
+
+\subsection{Closing the induction}
+
+The corrections used only triples below $u$, and the fill uses only
+triples at or above $u$. Compulsory tokens were reserved separately.
+For a row assigned $\ell$ triples in the fill, the inequality
+$t_v+3\ell\le P_v$ just proved gives $\ell\le\floor{P_v/3}$.
+We can therefore assign distinct actual triples to all its requests.
+The total and per-entry bounds hold for this same allocation.
+Only eligible rows have contributed, by \eqref{eq:force} and the
+definitions of $u$ and $W$. In particular \eqref{eq:history} is preserved.
+
+Put $r_v=r_{v,b}$. Each $P'_v=(P_v-r_v)/3$ is a nonnegative integer.
+Also $R'=R-n_bb^2>0$ and $(3b)^2\mid R'$ by the congruence for $n_b$.
+Exact loads give $\sum_v r_v f_v=n_b\alpha b$, whence
+\[
+  (3b)\sum_v P'_v f_v
+      =b\sum_v(P_v-r_v)f_v
+      =\alpha R-\alpha n_b b^2
+      =\alpha R' .
+\]
+This proves \eqref{eq:invariant} for the next stage. In particular
+the estimates leading to \eqref{eq:stock} were available before the
+greedy selection in the present stage.
+
+\section{The largest columns and the width bound}\label{sec:top}
+
+At $b=B$, put $n=R/B^2$. By \eqref{eq:top}, \eqref{eq:invariant}
+and the bound following \eqref{eq:nb},
+\begin{equation}\label{eq:last}
+ n\in\Z,\qquad M<n<81M,\qquad
+ \sum_v P_v f_v=n\alpha B=nhF .
+\end{equation}
+We keep these stocks fixed throughout this section. Write
+$x_w=\beta w/B=pw/F$. Then $P_v\le x_{f_v}$ and, by \eqref{eq:stock},
+\begin{equation}\label{eq:rich}
+  P_v\ge x_w/2\quad\text{if }f_v=w<F\text{ and }x_w\ge27 .
+\end{equation}
+Every token has its original row as its colour. Our task is to partition
+all remaining tokens into $n$ columns of load $hF$, using each colour
+at most $26$ times in a column.
+
+\subsection{Merging with repeated colours}
+
+We use the following exchange lemma of \CCS{}
+\cite[Lemma 3.4]{ccs}. We include the argument to specify which
+conflicts must be avoided.
+
+\begin{lemma}\label{lem:swap}
+Let $N$ objects have a symmetric irreflexive conflict relation of
+maximum degree at most $\Delta$. If $r$ is a positive integer dividing
+$N$ and $N>2r\Delta$, the objects can be partitioned into conflict-free
+groups of size $r$.
+\end{lemma}
+\begin{proof}
+Choose a partition minimizing the number of conflicting pairs within
+groups. Suppose $X$ has a conflict inside its group $U$. Exclude every
+object in a group containing a neighbour of $X$, including all of $U$.
+This excludes at most $r\Delta$ objects. Exclude also the at most
+$r\Delta$ objects conflicting with some member of $U$. Exchange $X$
+with any remaining object. Neither moved object has a conflict in
+its new group, while at least one internal conflict disappears.
+This contradicts minimality.
+\end{proof}
+
+Initially every token is a separate object. Merging objects takes their
+disjoint union and adds their weights. An object can contain a colour
+more than once. Two distinct objects of the current weight conflict
+when their colour supports intersect.
+
+For $w=1,3,\ldots,F/3$ take all objects of weight $w$, both original
+tokens of that weight and objects formed at the preceding step.
+No lighter objects remain. If their number is $N_w$, then $3\mid N_w$.
+Indeed $3w$ divides $F$, and hence the total weight in \eqref{eq:last},
+as well as each larger object's weight.
+For an object $X$ of weight $w$, its degree in the conflict graph satisfies
+\begin{equation}\label{eq:degree}
+ \deg X\le \sum_{v\in\supp X} P_v
+       \le \frac{p}{F}\sum_{v\in\supp X} f_v
+       \le \frac{pw}{F}=x_w .
+\end{equation}
+Each neighbour consumes at least one token counted in the first sum.
+Different neighbours use disjoint tokens. The last inequality counts
+each colour once, whereas the weight counts it with multiplicity.
+The estimate also applies at $w=F$.
+
+We maintain the bound of $26$ copies of any colour in any one object.
+It holds for single tokens. If $x_w<27$, group the objects arbitrarily
+in threes. Every colour present comes from a row of denomination at
+most $w$, so even its \emph{entire} stock is less than $27$. This also
+covers an empty collection. If $x_w\ge27$, all original tokens of
+denomination $w$ are still single. By \eqref{eq:rich} they give
+\[
+          N_w\ge c_w x_w/2\ge s x_w/2>6x_w .
+\]
+Apply Lemma~\ref{lem:swap} with $r=3$ using \eqref{eq:degree}. Each
+colour in a new object then comes from just one child, so its
+multiplicity cannot increase. This includes the equality case
+$x_w=27$. It also explains why repeated colours inherited from an
+earlier arbitrary grouping cause no problem.
+
+The final collection consists of $nh$ objects of weight $F$, by
+\eqref{eq:last}. Its maximum conflict degree is at most $p$, which
+need not be integral. Since $2p\le18M/s<M<n$, we have $nh>2hp$.
+Use Lemma~\ref{lem:swap} with $r=h$. This gives exactly $n$ columns
+of load $hF=\alpha B$, each obeying the bound $26$.
+When $F=1$ the preceding three-way merges are absent and this final
+argument applies directly to the single tokens.
+
+\subsection{Finishing the interface proof}
+
+The last columns exhaust all stocks. In each row they use budget $BP_v$,
+the exact remainder. Record the token counts as $D$ and the column
+values as $g$. Exact loads and exact expenditure give both identities
+in \eqref{eq:link}. Also $\sum_{b<B} n_bb^2+nB^2=Q_i$, and
+\eqref{eq:nb} and \eqref{eq:last} give all multiplicity constraints.
+
+It remains to control the total number of columns. In \eqref{eq:nb}
+charge the term $2T/L$ to its contributing rows. For a row of
+denomination $w$ let $b_0$ be its first eligible stage. It exists
+since $b=w\le F\le B/3$ is eligible. The row contributes nothing
+up to and including $b_0$, by \eqref{eq:force} and its proof.
+For $b=3^j b_0$, $j\ge1$, its contribution is at most
+$4w/(\alpha 3^j b_0)$. Since $9w\le\alpha b_0$, its total charge
+is at most
+\[
+             \frac49\sum_{j\ge1}3^{-j}=\frac29 .
+\]
+There are $H$ lower stages and fewer than $81M$ largest columns. This
+gives the length estimate in \eqref{eq:width}. Finally, by \eqref{eq:top}
+and $2i\le d$,
+\[
+  3^{2H}=B^2\le Q_i=3^{4+20i}\binom di
+     \le 3^{4+10d}2^d\le3^{4+11d},
+\]
+so $H\le12d$. This completes the proof of Lemma~\ref{lem:link} and
+therefore of Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Scope and formal verification}\label{sec:formal}
+
+The odd scale in Proposition~\ref{prop:even} allows the original
+adjacency walk to transfer at $\pi/2$. Multiplying all physical edge
+weights by a constant is never part of the construction. The final
+Cartesian products use factors with different scales. We make no claim
+that their quotients are $J_d$. The separate question in
+\cite[Section 7]{ccs} about realizing $J_d$ itself in quadratic order
+remains outside the result.
+
+The accompanying Lean~4 package (\code{ternaryPST}) uses Lean and
+Mathlib v4.24.0. It adapts the upstream codebase \cite{code} under the
+Apache~2.0 licence. Four modules (\code{Basic}, \code{Width},
+\code{Geometry}, \code{Dynamics}) are reused unchanged; twenty-one
+modules adapt the binary allocation, reflection and fibre lift to base
+three; and five new modules (\code{Walk}, \code{Fixed}, \code{Bit},
+\code{Lift}, \code{Family}) together with \code{Paper.lean} prove the
+prescribed-time evaluation, Cartesian product factorization for
+arbitrary scales, and global exclusion of earlier transfer.
+Table~\ref{tab:lean} summarizes the correspondence between the
+statements in this paper and the formalized declarations.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Lean~4 declaration & Module(s)\\
+\midrule
+Lemma~\ref{lem:walk} (local walk) & \texttt{PST.Certificate.\{connected,distance,fixed\}} & \texttt{Geometry}, \texttt{Dynamics}, \texttt{Fixed}\\
+Proposition~\ref{prop:even} (even $H_d$) & \texttt{PST.even\_fixed} & \texttt{PST/Family.lean}\\
+Lemma~\ref{lem:link} (interface) & \texttt{Paper.ternary\_interface}, \texttt{Review.raw\_link} & \texttt{Paper}, \texttt{Specification}\\
+Product \& no early PST & \texttt{PST.wave\_box}, \texttt{PST.lift\_noEarly} & \texttt{PST/Walk}, \texttt{PST/Lift}\\
+Theorem~\ref{thm:main} (fixed $G_d$) & \texttt{Paper.fixed\_time}, \texttt{Paper.proposition\_P} & \texttt{Paper.lean}\\
+Theorem~\ref{thm:main} (first $T_d$) & \texttt{Paper.first\_time}, \texttt{Review.matrix\_form} & \texttt{Paper}, \texttt{Specification}\\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the results in this paper and the
+machine-checked Lean~4 declarations in \code{ternaryPST} and the
+supplementary specification check \code{Specification.lean}.}\label{tab:lean}
+\end{table}
+
+All $32$ mathematical modules build without compiler warnings
+(\code{lake {-}{-}wfail build}) against the $9$ pinned external
+dependencies in \code{lake-manifest.json}. The axiom audit script
+(\code{Audit.lean}) traverses all $862$ declaration entries in the
+project, including private declarations, and confirms that every
+transitive axiom dependency belongs to Lean's standard trio
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}, with no
+\code{sorry}, \code{admit}, \code{native\_decide}, \code{unsafe} or
+\code{partial} definitions. An independent kernel replay script
+(\code{Replay.lean}) checks all $856$ distinct safe, non-partial
+constants in a fresh environment containing only the external imports.
+
+The main theorems in \code{Paper.lean} use the matrix exponential
+\code{NormedSpace.exp} of the adjacency matrix \code{SimpleGraph.adjMatrix}
+of a finite simple graph. The proof uses classical choice and establishes
+existence without enumerating the graphs. A supplementary audit file
+(\code{Specification.lean}) derives \code{Review.matrix\_form} directly
+over integer distances using only a symmetric zero-diagonal $0/1$ matrix,
+where connectivity and distance are expressed purely via matrix powers,
+together with \code{Review.series} (identifying \code{NormedSpace.exp}
+with the standard convergent power series), \code{Review.raw\_link}, and
+non-vacuity witnesses \code{Review.inputs} and \code{Review.unit\_case}.
+The external lower bound cited in Section~1 is not required by any
+formalized existence theorem.
+
+\paragraph{Provenance and disclosure.}
+A project brief supplied the ternary strategy and candidate numerical
+parameters. Generative AI was used extensively to develop and check
+the argument, adapt the Lean code, and prepare this manuscript. The
+source distribution records the upstream modules and all modifications.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ccs}
+F.~Can\c{c}ado, G.~Coutinho and T.~J.~Spier.
+\emph{Perfect state transfer at distance $d$ in graphs of quadratic order}.
+\href{https://hexagonmath.org/2612.02692v1}{Hexagon 2612.02692v1},
+16 December 2026.
+
+\bibitem{code}
+F.~Can\c{c}ado, G.~Coutinho and T.~J.~Spier.
+\emph{Lean formalization accompanying \cite{ccs}}.
+\href{https://github.com/frederico-cancado/quadraticPST/tree/8f0e64b582368ae7b08c6829145a46536c97c645}
+{Repository \code{frederico-cancado/quadraticPST}, revision \code{8f0e64b}}.
+
+\bibitem{christandl}
+M.~Christandl, N.~Datta, A.~Ekert and A.~J.~Landahl.
+Perfect state transfer in quantum spin networks.
+\emph{Physical Review Letters} \textbf{92} (2004), 187902.
+\href{https://doi.org/10.1103/PhysRevLett.92.187902}{doi:10.1103/PhysRevLett.92.187902}.
+
+\bibitem{cg}
+G.~Coutinho and K.~Guo.
+Selected open problems in continuous-time quantum walks.
+\emph{Special Matrices} \textbf{12} (2024), 20240025.
+\href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+
+\bibitem{godsil}
+C.~Godsil.
+State transfer on graphs.
+\emph{Discrete Mathematics} \textbf{312} (2012), 129--147.
+See also \href{https://arxiv.org/abs/1102.4898v3}{arXiv:1102.4898v3},
+Lemma~4.2.
+
+\bibitem{kay}
+A.~Kay.
+\emph{The perfect state transfer graph limbo}.
+\href{https://arxiv.org/abs/1808.00696v2}{arXiv:1808.00696v2}, 2018.
+
+\bibitem{liu}
+B.~Liu.
+\emph{Polynomial-size graphs with perfect state transfer and graphs with
+rank-two average mixing}.
+Zenodo, version 1.0, 9 December 2026.
+\href{https://doi.org/10.5281/zenodo.24995075}{doi:10.5281/zenodo.24995075}.
+\end{thebibliography}
+\end{document}

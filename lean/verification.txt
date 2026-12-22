@@ -1,0 +1,209 @@
+Start 2026-12-23T00:57:33.9298015+08:00
+> lean --version
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+> lake --version
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Mathlib revision in the manifest f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Source scan passed for 32 mathematical modules.
+> lake clean ternaryPST
+> lake --wfail build
+✔ [2341/2377] Built PST.Layer (8.0s)
+✔ [2343/2379] Built PST.Basic (10s)
+✔ [2346/2379] Built PST.Coins (12s)
+✔ [2347/2379] Built PST.Budgets (12s)
+✔ [2348/2379] Built PST.Lower (9.4s)
+✔ [2349/2379] Built PST.Exchange (11s)
+✔ [2350/2379] Built PST.Geometry (10s)
+✔ [2352/2379] Built PST.Scale (12s)
+✔ [2353/2379] Built PST.Width (9.9s)
+✔ [2355/2379] Built PST.Weighted (9.0s)
+✔ [2356/2379] Built PST.Stages (9.3s)
+✔ [2357/2379] Built PST.Expansion (9.4s)
+✔ [2358/2379] Built PST.Join (10s)
+✔ [2359/2379] Built PST.Clones (10s)
+✔ [2360/2379] Built PST.Dynamics (13s)
+✔ [2361/2379] Built PST.Slice (9.8s)
+✔ [2362/2379] Built PST.Charge (11s)
+✔ [2363/2379] Built PST.Request (9.4s)
+✔ [2364/2379] Built PST.Assemble (10s)
+✔ [2365/2379] Built PST.Walk (14s)
+✔ [2366/2379] Built PST.Assembly (10s)
+✔ [2367/2379] Built PST.Flatten (9.7s)
+✔ [2368/2379] Built PST.Make (9.5s)
+✔ [2369/2379] Built PST.Pay (7.0s)
+✔ [2370/2379] Built PST.Upper (9.7s)
+✔ [2371/2379] Built PST.Induction (7.9s)
+✔ [2372/2379] Built PST.Fixed (9.8s)
+✔ [2373/2379] Built PST.Bit (9.7s)
+✔ [2374/2379] Built PST.Lift (10s)
+✔ [2375/2379] Built PST.Family (11s)
+✔ [2376/2379] Built PST (9.5s)
+✔ [2378/2379] Built Paper (8.8s)
+Build completed successfully (2379 jobs).
+Checked mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Checked plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+Checked LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+Checked importGraph d768126816be17600904726ca7976b185786e6b9
+Checked proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+Checked aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Checked Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+Checked batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Checked Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+> lake env lean Audit.lean
+def SimpleGraph.adjMatrix.{u_1, u_2} : {V : Type u_1} →
+  (α : Type u_2) → (G : SimpleGraph V) → [DecidableRel G.Adj] → [Zero α] → [One α] → Matrix V V α :=
+fun {V} α G [DecidableRel G.Adj] [Zero α] [One α] => Matrix.of fun i j => if G.Adj i j then 1 else 0
+def PST.Layer.count : PST.Layer → ℕ → ℕ :=
+fun f j => {x | f.e x = j}.card
+structure PST.Good (d i : ℕ) (f : PST.Layer) : Prop
+number of parameters: 3
+fields:
+  PST.Good.norm : ∑ x, f.w x ^ 2 = PST.Q d i
+  PST.Good.cap : ∀ (x : Fin f.n), f.e x ≤ f.K
+  PST.Good.low : ∀ j ≤ f.K, 531441 ≤ f.count j
+  PST.Good.high : ∀ j ≤ f.K, f.count j ≤ 81 * PST.M d
+  PST.Good.top : PST.M d ≤ f.count f.K
+constructor:
+  PST.Good.mk {d i : ℕ} {f : PST.Layer} (norm : ∑ x, f.w x ^ 2 = PST.Q d i) (cap : ∀ (x : Fin f.n), f.e x ≤ f.K)
+    (low : ∀ j ≤ f.K, 531441 ≤ f.count j) (high : ∀ j ≤ f.K, f.count j ≤ 81 * PST.M d) (top : PST.M d ≤ f.count f.K) :
+    PST.Good d i f
+def PST.Layer.w : (f : PST.Layer) → Fin f.n → ℕ :=
+fun f x => 3 ^ f.e x
+def PST.M : ℕ → ℕ :=
+fun d => 282429536481 * d
+def PST.Q : ℕ → ℕ → ℕ :=
+fun d i => 81 * 59049 ^ (2 * i) * d.choose i
+def PST.beta : ℕ → ℕ → ℕ :=
+fun d i => 31381059609 * (d + 1 - i)
+def PST.NoEarly.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] =>
+  ∀ (t : ℝ), 0 < t → t < Real.pi / 2 → ∀ (x y : V) (γ : ℂ), γ ≠ 0 → PST.wave G x ↑t ≠ γ • Pi.single y 1
+def PST.wave.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℂ → V → ℂ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] u z =>
+  (NormedSpace.exp ℂ (z • -Complex.I • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1)
+def PST.Extension : Prop :=
+∀ (d i : ℕ),
+  2 ≤ i →
+    2 * i ≤ d →
+      ∀ (f : PST.Layer),
+        PST.Good d (i - 1) f → ∃ g, PST.Good d i g ∧ PST.Block d i f g ∧ g.n ≤ 2 * f.n / 9 + 531450 * g.K + 81 * PST.M d
+def PST.Block : ℕ → ℕ → PST.Layer → PST.Layer → Prop :=
+fun d i f g =>
+  ∃ B,
+    (∀ (x : Fin f.n) (y : Fin g.n), B x y ≤ 26) ∧
+      (∀ (y : Fin g.n), ∑ x, B x y * f.w x = 9 * i * g.w y) ∧ ∀ (x : Fin f.n), ∑ y, B x y * g.w y = PST.beta d i * f.w x
+14348907
+43648920004065589
+87297840008131178
+PST.extension : PST.Extension
+Paper.ternary_interface (d i : ℕ) (hi : 2 ≤ i) (hd : 2 * i ≤ d) (f : PST.Layer) (hf : PST.Good d (i - 1) f) :
+  ∃ g D,
+    PST.Good d i g ∧
+      g.K ≤ 12 * d ∧
+        g.n ≤ 2 * f.n / 9 + 531450 * g.K + 81 * PST.M d ∧
+          (∀ (x : Fin f.n) (y : Fin g.n), D x y ≤ 26) ∧
+            (∀ (y : Fin g.n), ∑ x, D x y * f.w x = 9 * i * g.w y) ∧
+              ∀ (x : Fin f.n), ∑ y, D x y * g.w y = 31381059609 * (d + 1 - i) * f.w x
+PST.Certificate.fixed.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {u v : V} {d : ℕ}
+  [DecidableEq V] (C : PST.Certificate G u v d PST.speed) (he : Even d) :
+  PST.wave G u PST.halfPi = (-Complex.I) ^ d • Pi.single v 1
+PST.wave_box.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+  (G : SimpleGraph V) [DecidableRel G.Adj] (H : SimpleGraph W) [DecidableRel H.Adj] [DecidableRel (G □ H).Adj] (u : V)
+  (a : W) (z : ℂ) (x : V) (b : W) : PST.wave (G □ H) (u, a) z (x, b) = PST.wave G u z x * PST.wave H a z b
+PST.lift_noEarly.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  [DecidableRel (G □ PST.bitGraph).Adj] : PST.NoEarly (G □ PST.bitGraph)
+Paper.fixed_time (d : ℕ) (hd : 2 ≤ d) :
+  ∃ V x x_1 G x_2 u v,
+    Fintype.card V ≤ (1 + 212 * (3 ^ 15) ^ 2) * d ^ 2 ∧
+      G.Connected ∧
+        G.dist u v = d ∧
+          (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1) =
+            (-Complex.I) ^ d • Pi.single v 1
+Paper.proposition_P :
+  ∃ C,
+    ∀ (d : ℕ),
+      2 ≤ d →
+        ∃ V x x_1 G x_2 u v γ,
+          Fintype.card V ≤ C * d ^ 2 ∧
+            G.Connected ∧
+              G.dist u v = d ∧
+                ‖γ‖ = 1 ∧
+                  (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec
+                      (Pi.single u 1) =
+                    γ • Pi.single v 1
+Paper.first_time (d : ℕ) (hd : 2 ≤ d) :
+  ∃ V x x_1 G x_2 u v,
+    Fintype.card V ≤ (2 + 424 * (3 ^ 15) ^ 2) * d ^ 2 ∧
+      G.Connected ∧
+        G.dist u v = d ∧
+          0 < Real.pi / 2 ∧
+            ‖(-Complex.I) ^ d‖ = 1 ∧
+              (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1) =
+                  (-Complex.I) ^ d • Pi.single v 1 ∧
+                ∀ (t : ℝ),
+                  0 < t →
+                    t < Real.pi / 2 →
+                      ∀ (x_3 y : V) (γ : ℂ),
+                        ‖γ‖ = 1 →
+                          (NormedSpace.exp ℂ ((-Complex.I * ↑t) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single x_3 1) ≠
+                            γ • Pi.single y 1
+'PST.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.ternary_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.Certificate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.wave_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.lift_noEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fixed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.proposition_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.first_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 32 project modules; 862 declaration entries. Axioms: [propext, Quot.sound, Classical.choice]
+> lake env lean --run Replay.lean
+Repeated name PST.Layer.count.eq_1 in PST.Scale
+Repeated name PST.M.eq_1 in PST.Scale
+Repeated name PST.beta.eq_1 in PST.Scale
+Repeated name PST.Q.eq_1 in PST.Scale
+Repeated name PST.Layer.w.eq_1 in PST.Scale
+Repeated name PST.Layer.w.eq_1 in PST.Pay
+Read 862 declaration entries, 856 distinct, 6 repeated.
+PASS: kernel replay of 856 safe, non-partial constants against external imports.
+SHA256
+AD42E63483E0B1F443AC80C49C9F722AD4823744D56097A68D98013C79BB8072  Paper.lean
+38914AF25B651652277FDDE6DFC9E07447EF4213D088F1A77DE997C1BA0BDBD2  PST.lean
+1A7C7D43F1073ADC5B7F145789ED195ADF7CE1B50582DC5102AEEC2265E04E99  PST/Assemble.lean
+F16F448C928092A7471DDCA04537191CA57D60715534D71E4C8C489A03C9D8D5  PST/Assembly.lean
+0D7B31DD2B9EE5389959DDE2673B44E740FEC774CC66E329FDD2782D90DCA33D  PST/Basic.lean
+052FF2C25734A51827956307A195886C84020659221A57DC833F522886A38FF9  PST/Bit.lean
+69414F2615AFEB9A143FF6161BF9D2AEC04D8347D209566FAA2308EC1407E5E2  PST/Budgets.lean
+7FF57DFF9EA7BE5D99C2C26894EEF672DB5C201635299BF712F2E7F695D3E3EF  PST/Charge.lean
+3A3189C868E9F20E863799E8B9D2612EC0BB74348333807640E06C84A3A867CB  PST/Clones.lean
+B5F4E17E9E2D392D7A6858BE70A392208D152F43A6A26B30BEAC3A2320CBF466  PST/Coins.lean
+0EC25F233B7C47F7241556D7F81702ACDDB0339165D42F6C0EB655918DB1D304  PST/Dynamics.lean
+CB79CF05147D6D568F888E1A5DC8EF42F4FAD12B1D72054CF6C7A285FC020293  PST/Exchange.lean
+13D69E56301BAC787DB8A4C21135CB9490150BB66A618E99A8742F7152719C4B  PST/Expansion.lean
+D942654C58D8F5DE6F44819F4587BED321F0DD28DAD31471E2BE029365DA1AF8  PST/Family.lean
+244DC3EDE631E88FC04D978947ED788FEE47F1D291CD3CE2BE12EF045234E4F5  PST/Fixed.lean
+BBF4B0749CA930E4B3BFA9808DF036EA14D64025DF25C617C7F31DE837800984  PST/Flatten.lean
+143BC728CD69B782D21486D77FFD9F9AC945268F491EC2EA1436EFB79BCF6EE4  PST/Geometry.lean
+C8A7730D0E6634C6F4F6A178CA982E5B6F15DEAA961DD60CE641045A8722DB2B  PST/Induction.lean
+03C4B7CC0E7CCA86BB3357E2F0E1F9E4367F3924403DCC3957C24D5321B95AA2  PST/Join.lean
+D67390E332DADEA45608E680EB987DDECBC392A79B9E9110FB4FB4E08B19C1C5  PST/Layer.lean
+6D09DE548EED471388FE92E81EFED885D570D9D216E49FE6AB9CCB5A443F5457  PST/Lift.lean
+73675C68A30CE1620AE50C209D68F96898F1A7DF32CAA4DE2EC1C7B0B285FC2C  PST/Lower.lean
+929F5B4671BD4446A6140E4A39DEE780A59AD1911DFA9F99CF4A6B9087DAA88F  PST/Make.lean
+AECE4CEE0E84BD6A99A51B787425E43FE9B0B3274B1CA1060EEDE0A8616F69D5  PST/Pay.lean
+278A30AD092FF03404F5D795F7361A8BE1E67301FDEB127AE649E8F3FCD9E35C  PST/Request.lean
+68091AB1B3ADD5C0ED47CC36B802AEE5CB31633D50C3FC88BC590F4E8BF234EA  PST/Scale.lean
+07C4F5BE88AFD37284C8BE144A62FD3D627EB1430A44DD78F0E608ADE7B975B4  PST/Slice.lean
+9B19021BC90953720D6768D8522D796D1360E6A540BB43E7703ACDF8BDD8F388  PST/Stages.lean
+AAE02F91DDE2C6EC2CEE9DC8D1980C9173F04FB49884E7F8A0836D60FF661098  PST/Upper.lean
+0C19A92318EBEB4AA7DFBF8C416AD8398A3F9A7F74921211B35924BFF6D76F70  PST/Walk.lean
+D5090EF732CF3BF852100E99FCF7FFE70524E1885C2288544AA2684EDAD0E6DE  PST/Weighted.lean
+F9314F2564764B5043905C4EC4A98B21C1CE90249FAA9D60DD3AA9E0A37416F3  PST/Width.lean
+42779D67B81608AF8A12AA4328D2AB47CA201925B3B2BD68369587B5340BB434  lean-toolchain
+A1E5FFCC16ADE103B89C9C6C0D8FE151271CD8C9760D0C020A54A5C47E6A11D6  lakefile.toml
+93D1B0397AF024486161CB8133943EB9AC46D440A62691981AC6F6953313D909  lake-manifest.json
+1C8590CFA2AB874689E3E73C10F3D1C41A1ECCB0AE19EAA66A5F4EC133F026AD  Audit.lean
+75F4C2EE87347599A731703291BD2806E1BEDEAB287018DB871B22BE13EA2898  Replay.lean
+3D9306366ABE648FEC76A5CF4764A2DA45C555480C411994383B62C2C8CC99FE  verify.ps1
+Verification passed 2026-12-23T01:00:45.3990908+08:00

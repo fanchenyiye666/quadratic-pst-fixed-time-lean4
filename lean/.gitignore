@@ -1,0 +1,7 @@
+/.lake/
+/.vscode/
+/manuscript/
+/review/
+*.olean
+*.ilean
+*.trace

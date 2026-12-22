@@ -1,0 +1,85 @@
+PST Round 2 / local single-run record
+Started: 2026-12-22T22:54:01+08:00
+Python 3.10.11 / Windows / assertions enabled: True
+Only toy matrices and small toy graphs are instantiated. Full parameters use counts.
+Document / program SHA256 (exact bytes)
+7f5bd9e7e2a12d624c576eeb117f664a4dca874191b2e4c7b880c2e7ee1c2e50  PST-完整证明草稿.md
+45db3fb8ab92c2c80d12ae8d8046085929eb0185c469d5b5c0e0e5f3911e7eeb  pst_probe.py
+32a67ed1d5007f696816139e0f0011ccd6f2af46c6daae4eb8e2b239d381c886  pst_round1_check.py
+6668e5128391c182c18b001ffcce0c6c5fa10edf27af38e22b62997df0706e56  pst_round2_check.py
+
+$ python -B pst_probe.py
+d= 2 peak weight exponent at middle=  0, middle width=564859072962
+d= 4 peak weight exponent at middle=  9, middle width=15251201593238
+d= 6 peak weight exponent at middle= 19, middle width=50837329775564
+d= 8 peak weight exponent at middle= 29, middle width=177930626564102
+d=10 peak weight exponent at middle= 40, middle width=71172268245828
+d=12 peak weight exponent at middle= 50, middle width=260964921952548
+d=14 peak weight exponent at middle= 61, middle width=107699832794584
+d=16 peak weight exponent at middle= 72, middle width=44874958150174
+d=18 peak weight exponent at middle= 82, middle width=169527507430476
+d=20 peak weight exponent at middle= 93, middle width=71578315226684
+d=24 peak weight exponent at middle=114, middle width=116405115172908
+d=32 peak weight exponent at middle=156, middle width=319438855669982
+{'coin_tests': 3125, 'stages': 3621, 'nonzero_mandatory': 3550, 'residue_two': 3520, 'interfaces': 71, 'nonzero_correction': 3240, 'large_conflict_checks': 624, 'small_conflict_checks': 2272}
+PASS: sampled integer budgets only. No full graph or universal proof.
+exit_code=0
+
+$ python -B pst_round1_check.py
+Full constants: PASS, k = 14348907 C0 = 43648920004065589
+Toy x_9 = 27 n = 163 (weight, swaps, peak multiplicity): [(1, 0, 3), (3, 0, 3), (9, 129, 3), (27, 526, 3)]
+Toy x_9 = 78 n = 469 (weight, swaps, peak multiplicity): [(1, 0, 3), (3, 0, 8), (9, 426, 8), (27, 1540, 8)]
+Toy d = 2 vertices = 20 edges = 36 distance = 2 phase = -1
+Toy d = 3 vertices = 40 edges = 92 distance = 3 phase = i
+Toy d = 4 vertices = 128 edges = 720 distance = 4 phase = 1
+Toy d = 5 vertices = 256 edges = 1568 distance = 5 phase = -i
+exit_code=0
+
+$ python -B pst_round2_check.py
+Full constants, compressed arbitrary inputs. No full graph.
+  s=531441 K=27 k=14348907 C0=43648920004065589 C=87297840008131178
+  Cyclic blocks: c=0..26 PASS
+  d=4 i=2 F1: H=9 old_width/M_floor=1 new_width/M_floor=13 p_den=1
+  d=33354363399333140 i=2 F1: H=26 old_width/M_floor=1 new_width/M_floor=9 p_den=81
+  d=6 i=3 low: H=19 old_width/M_floor=22 new_width/M_floor=30 p_den=1
+  d=6 i=3 high: H=19 old_width/M_floor=741 new_width/M_floor=30 p_den=1
+  d=6 i=3 zig: H=19 old_width/M_floor=418 new_width/M_floor=30 p_den=1
+  d=6 i=3 floor: H=19 old_width/M_floor=14 new_width/M_floor=30 p_den=1
+  d=8 i=4 low: H=29 old_width/M_floor=63 new_width/M_floor=78 p_den=1
+  d=8 i=4 high: H=29 old_width/M_floor=1591 new_width/M_floor=78 p_den=1
+  d=8 i=4 zig: H=29 old_width/M_floor=863 new_width/M_floor=78 p_den=1
+  d=8 i=4 floor: H=29 old_width/M_floor=55 new_width/M_floor=78 p_den=1
+  d=12 i=5 low: H=40 old_width/M_floor=41 new_width/M_floor=66 p_den=1
+  d=12 i=5 high: H=40 old_width/M_floor=2461 new_width/M_floor=66 p_den=1
+  d=12 i=5 zig: H=40 old_width/M_floor=1255 new_width/M_floor=66 p_den=1
+  d=12 i=5 floor: H=40 old_width/M_floor=33 new_width/M_floor=66 p_den=1
+  d=18 i=9 low: H=82 old_width/M_floor=30 new_width/M_floor=33 p_den=1
+  d=18 i=9 high: H=82 old_width/M_floor=5851 new_width/M_floor=33 p_den=1
+  d=18 i=9 zig: H=82 old_width/M_floor=2944 new_width/M_floor=33 p_den=1
+  d=18 i=9 floor: H=82 old_width/M_floor=22 new_width/M_floor=33 p_den=1
+  d=24 i=7 low: H=63 old_width/M_floor=69 new_width/M_floor=19 p_den=1
+  d=24 i=7 high: H=63 old_width/M_floor=4271 new_width/M_floor=19 p_den=1
+  d=24 i=7 zig: H=63 old_width/M_floor=2174 new_width/M_floor=19 p_den=1
+  d=24 i=7 floor: H=63 old_width/M_floor=61 new_width/M_floor=19 p_den=1
+  d=32 i=16 low: H=156 old_width/M_floor=33 new_width/M_floor=35 p_den=1
+  d=32 i=16 high: H=156 old_width/M_floor=11849 new_width/M_floor=35 p_den=1
+  d=32 i=16 zig: H=156 old_width/M_floor=5945 new_width/M_floor=35 p_den=1
+  d=32 i=16 floor: H=156 old_width/M_floor=25 new_width/M_floor=35 p_den=1
+{'residue2_rounds': 1553, 'low_rounds': 1591, 'correction': 1391, 'large_mandatory': 862, 'inputs': 26, 'wide_inputs': 12, 'nonintegral_p': 1, 'high_merge': 250, 'low_merge': 1068}
+Synthetic interfaces, not full constants. Both matrix equations read back.
+  stages are (b, columns, mandatory tokens, mandatory above u, y)
+  alpha=18 beta=27 counts=[170] B=3 matrix=170x39 max=3 swaps=0 stages=[(1, 12, 0, 0, 0)]
+  alpha=18 beta=81 counts=[18, 506] B=27 matrix=524x54 max=5 swaps=6 stages=[(1, 9, 0, 0, 0), (3, 8, 0, 0, 0), (9, 10, 132, 0, 0)]
+  alpha=18 beta=243 counts=[16, 20, 144] B=27 matrix=180x246 max=6 swaps=162 stages=[(1, 9, 0, 0, 0), (3, 5, 12, 0, 2), (9, 14, 56, 0, 5)]
+  alpha=81 beta=27 counts=[21, 24, 54, 810] B=81 matrix=909x63 max=5 swaps=31 stages=[(1, 7, 0, 0, 0), (3, 8, 42, 42, 0), (9, 9, 78, 32, 3), (27, 10, 178, 0, 24)]
+Small graphs, s=1 and K=3 for positive base, plus K2 factors.
+  d=2 vertices=4 edges=4 dist=2 phase=-1 opposite_gap2=(-2, 0)
+  d=3 vertices=40 edges=92 dist=3 phase=i opposite_gap2=(-7, -5)
+  d=4 vertices=80 edges=224 dist=4 phase=1 opposite_gap2=(-8, -6)
+  d=5 vertices=256 edges=1568 dist=5 phase=-i opposite_gap2=(-13, -11)
+  d=6 vertices=512 edges=3392 dist=6 phase=-1 opposite_gap2=(-14, -12)
+PASS: finite checks only
+exit_code=0
+
+Finished: 2026-12-22T22:54:03+08:00
+3/3 programs exited normally. The finite checks do not imply the theorem.

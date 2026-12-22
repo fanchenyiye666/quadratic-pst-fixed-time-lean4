@@ -1,0 +1,194 @@
+Start 2026-12-23T01:07:06.639953+08:00
+Archive PST-Lean4-第三轮.zip bf4e82ebabf23e0960b44054a4be3bfb1e94908122dee7376fc0c527623adb9e
+All 38 recorded hashes matched. Only 9 external package directories on LEAN_PATH besides new build.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checked PST.Basic
+Checked PST.Coins
+Checked PST.Budgets
+Checked PST.Layer
+Checked PST.Exchange
+Checked PST.Expansion
+Checked PST.Geometry
+Checked PST.Dynamics
+Checked PST.Lower
+Checked PST.Scale
+Checked PST.Stages
+Checked PST.Weighted
+Checked PST.Width
+Checked PST.Join
+Checked PST.Clones
+Checked PST.Charge
+Checked PST.Request
+Checked PST.Slice
+Checked PST.Walk
+Checked PST.Flatten
+Checked PST.Assemble
+Checked PST.Assembly
+Checked PST.Pay
+Checked PST.Make
+Checked PST.Induction
+Checked PST.Upper
+Checked PST.Fixed
+Checked PST.Bit
+Checked PST.Lift
+Checked PST.Family
+Checked PST
+Checked Paper
+PASS 32 mathematical modules via direct Lean elaboration from the archive.
+def SimpleGraph.adjMatrix.{u_1, u_2} : {V : Type u_1} →
+  (α : Type u_2) → (G : SimpleGraph V) → [DecidableRel G.Adj] → [Zero α] → [One α] → Matrix V V α :=
+fun {V} α G [DecidableRel G.Adj] [Zero α] [One α] => Matrix.of fun i j => if G.Adj i j then 1 else 0
+def PST.Layer.count : PST.Layer → ℕ → ℕ :=
+fun f j => {x | f.e x = j}.card
+structure PST.Good (d i : ℕ) (f : PST.Layer) : Prop
+number of parameters: 3
+fields:
+  PST.Good.norm : ∑ x, f.w x ^ 2 = PST.Q d i
+  PST.Good.cap : ∀ (x : Fin f.n), f.e x ≤ f.K
+  PST.Good.low : ∀ j ≤ f.K, 531441 ≤ f.count j
+  PST.Good.high : ∀ j ≤ f.K, f.count j ≤ 81 * PST.M d
+  PST.Good.top : PST.M d ≤ f.count f.K
+constructor:
+  PST.Good.mk {d i : ℕ} {f : PST.Layer} (norm : ∑ x, f.w x ^ 2 = PST.Q d i) (cap : ∀ (x : Fin f.n), f.e x ≤ f.K)
+    (low : ∀ j ≤ f.K, 531441 ≤ f.count j) (high : ∀ j ≤ f.K, f.count j ≤ 81 * PST.M d) (top : PST.M d ≤ f.count f.K) :
+    PST.Good d i f
+def PST.Layer.w : (f : PST.Layer) → Fin f.n → ℕ :=
+fun f x => 3 ^ f.e x
+def PST.M : ℕ → ℕ :=
+fun d => 282429536481 * d
+def PST.Q : ℕ → ℕ → ℕ :=
+fun d i => 81 * 59049 ^ (2 * i) * d.choose i
+def PST.beta : ℕ → ℕ → ℕ :=
+fun d i => 31381059609 * (d + 1 - i)
+def PST.NoEarly.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] =>
+  ∀ (t : ℝ), 0 < t → t < Real.pi / 2 → ∀ (x y : V) (γ : ℂ), γ ≠ 0 → PST.wave G x ↑t ≠ γ • Pi.single y 1
+def PST.wave.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℂ → V → ℂ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] u z =>
+  (NormedSpace.exp ℂ (z • -Complex.I • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1)
+def PST.Extension : Prop :=
+∀ (d i : ℕ),
+  2 ≤ i →
+    2 * i ≤ d →
+      ∀ (f : PST.Layer),
+        PST.Good d (i - 1) f → ∃ g, PST.Good d i g ∧ PST.Block d i f g ∧ g.n ≤ 2 * f.n / 9 + 531450 * g.K + 81 * PST.M d
+def PST.Block : ℕ → ℕ → PST.Layer → PST.Layer → Prop :=
+fun d i f g =>
+  ∃ B,
+    (∀ (x : Fin f.n) (y : Fin g.n), B x y ≤ 26) ∧
+      (∀ (y : Fin g.n), ∑ x, B x y * f.w x = 9 * i * g.w y) ∧ ∀ (x : Fin f.n), ∑ y, B x y * g.w y = PST.beta d i * f.w x
+14348907
+43648920004065589
+87297840008131178
+PST.extension : PST.Extension
+Paper.ternary_interface (d i : ℕ) (hi : 2 ≤ i) (hd : 2 * i ≤ d) (f : PST.Layer) (hf : PST.Good d (i - 1) f) :
+  ∃ g D,
+    PST.Good d i g ∧
+      g.K ≤ 12 * d ∧
+        g.n ≤ 2 * f.n / 9 + 531450 * g.K + 81 * PST.M d ∧
+          (∀ (x : Fin f.n) (y : Fin g.n), D x y ≤ 26) ∧
+            (∀ (y : Fin g.n), ∑ x, D x y * f.w x = 9 * i * g.w y) ∧
+              ∀ (x : Fin f.n), ∑ y, D x y * g.w y = 31381059609 * (d + 1 - i) * f.w x
+PST.Certificate.fixed.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {u v : V} {d : ℕ}
+  [DecidableEq V] (C : PST.Certificate G u v d PST.speed) (he : Even d) :
+  PST.wave G u PST.halfPi = (-Complex.I) ^ d • Pi.single v 1
+PST.wave_box.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+  (G : SimpleGraph V) [DecidableRel G.Adj] (H : SimpleGraph W) [DecidableRel H.Adj] [DecidableRel (G □ H).Adj] (u : V)
+  (a : W) (z : ℂ) (x : V) (b : W) : PST.wave (G □ H) (u, a) z (x, b) = PST.wave G u z x * PST.wave H a z b
+PST.lift_noEarly.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  [DecidableRel (G □ PST.bitGraph).Adj] : PST.NoEarly (G □ PST.bitGraph)
+Paper.fixed_time (d : ℕ) (hd : 2 ≤ d) :
+  ∃ V x x_1 G x_2 u v,
+    Fintype.card V ≤ (1 + 212 * (3 ^ 15) ^ 2) * d ^ 2 ∧
+      G.Connected ∧
+        G.dist u v = d ∧
+          (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1) =
+            (-Complex.I) ^ d • Pi.single v 1
+Paper.proposition_P :
+  ∃ C,
+    ∀ (d : ℕ),
+      2 ≤ d →
+        ∃ V x x_1 G x_2 u v γ,
+          Fintype.card V ≤ C * d ^ 2 ∧
+            G.Connected ∧
+              G.dist u v = d ∧
+                ‖γ‖ = 1 ∧
+                  (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec
+                      (Pi.single u 1) =
+                    γ • Pi.single v 1
+Paper.first_time (d : ℕ) (hd : 2 ≤ d) :
+  ∃ V x x_1 G x_2 u v,
+    Fintype.card V ≤ (2 + 424 * (3 ^ 15) ^ 2) * d ^ 2 ∧
+      G.Connected ∧
+        G.dist u v = d ∧
+          0 < Real.pi / 2 ∧
+            ‖(-Complex.I) ^ d‖ = 1 ∧
+              (NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single u 1) =
+                  (-Complex.I) ^ d • Pi.single v 1 ∧
+                ∀ (t : ℝ),
+                  0 < t →
+                    t < Real.pi / 2 →
+                      ∀ (x_3 y : V) (γ : ℂ),
+                        ‖γ‖ = 1 →
+                          (NormedSpace.exp ℂ ((-Complex.I * ↑t) • SimpleGraph.adjMatrix ℂ G)).mulVec (Pi.single x_3 1) ≠
+                            γ • Pi.single y 1
+'PST.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.ternary_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.Certificate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.wave_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PST.lift_noEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fixed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.proposition_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.first_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 32 project modules; 862 declaration entries. Axioms: [propext, Quot.sound, Classical.choice]
+Repeated name PST.Layer.count.eq_1 in PST.Scale
+Repeated name PST.M.eq_1 in PST.Scale
+Repeated name PST.beta.eq_1 in PST.Scale
+Repeated name PST.Q.eq_1 in PST.Scale
+Repeated name PST.Layer.w.eq_1 in PST.Scale
+Repeated name PST.Layer.w.eq_1 in PST.Pay
+Read 862 declaration entries, 856 distinct, 6 repeated.
+PASS: kernel replay of 856 safe, non-partial constants against external imports.
+Supplement Specification.lean 75e78bdc911a6db0abe87f149986fa587a6d2a80d903e9ee8c97dd33c82c97ef
+Review.matrix_form :
+  ∃ C,
+    0 < C ∧
+      ∀ (d : ℤ),
+        2 ≤ d →
+          ∃ X x x_1 A u v,
+            u ≠ v ∧
+              ↑(Fintype.card X) ≤ ↑C * d ^ 2 ∧
+                (∀ (x : X), A x x = 0) ∧
+                  (∀ (x y : X), A x y = A y x) ∧
+                    (∀ (x y : X), A x y = 0 ∨ A x y = 1) ∧
+                      (∀ (x_2 y : X), ∃ n, (A ^ n) x_2 y ≠ 0) ∧
+                        (A ^ d.toNat) u v ≠ 0 ∧
+                          (∀ (n : ℕ), ↑n < d → (A ^ n) u v = 0) ∧
+                            0 < Real.pi / 2 ∧
+                              ‖(-Complex.I) ^ d.toNat‖ = 1 ∧
+                                (∀ (x_2 : X),
+                                    NormedSpace.exp ℂ ((-Complex.I * ↑(Real.pi / 2)) • A) x_2 u =
+                                      if x_2 = v then (-Complex.I) ^ d.toNat else 0) ∧
+                                  ∀ (t : ℝ),
+                                    0 < t →
+                                      t < Real.pi / 2 →
+                                        ∀ (x_2 y : X) (c : ℂ),
+                                          ‖c‖ = 1 →
+                                            ∃ z,
+                                              NormedSpace.exp ℂ ((-Complex.I * ↑t) • A) z x_2 ≠ if z = y then c else 0
+Review.raw_link (d i n K : ℕ) (e : Fin n → ℕ) (hi : 2 ≤ i) (hd : 2 * i ≤ d) (h : legal d (i - 1) n K e) :
+  ∃ m H f D,
+    legal d i m H f ∧
+      H ≤ 12 * d ∧
+        9 * m ≤ 2 * n + 9 * ((3 ^ 12 + 9) * H + 81 * (3 ^ 24 * d)) ∧
+          (∀ (x : Fin n) (y : Fin m), D x y ≤ 26) ∧
+            (∀ (y : Fin m), ∑ x, D x y * 3 ^ e x = 9 * i * 3 ^ f y) ∧
+              ∀ (x : Fin n), ∑ y, D x y * 3 ^ f y = 3 ^ 22 * (d + 1 - i) * 3 ^ e x
+'Review.raw_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.matrix_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.unit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS specification and non-vacuity checks 2026-12-23T01:10:55.590074+08:00

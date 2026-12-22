@@ -1,0 +1,1554 @@
+{
+  "access_time": "2026-12-22T17:08:59.440046+00:00",
+  "queries": [
+    {
+      "source": "Crossref",
+      "request": "https://api.crossref.org/works?query.title=perfect+state+transfer&filter=from-pub-date%3A2026-12-01%2Cuntil-pub-date%3A2026-12-23&rows=75&select=title%2CDOI%2Cissued",
+      "status": 200,
+      "records": [
+        {
+          "title": [
+            "Perfect chiral state transfer in multinode cavity magnonics"
+          ],
+          "DOI": "10.1103/dj3j-sz2h",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                14
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect State Transfer in Neuron-Inspired Comb Product Networks via Hierarchical Continuous-Time Quantum Walks"
+          ],
+          "DOI": "10.1016/j.cjph.2026.12.023",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Decoding excited-state processes in atomically precise metal nanoclusters: Energy transfer, triplet state energy transfer, and charge transfer"
+          ],
+          "DOI": "10.1016/j.ccr.2026.218325",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Transfer pricing rules and State aid law"
+          ],
+          "DOI": "10.4337/9781035369188.00029",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Current state: Assessing DNA results considering transfer"
+          ],
+          "DOI": "10.1016/j.fsisyn.2026.100733",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Expanding Transfer Functions Method to Reconstruct Perfect EM Characteristics Utilizing Complex Rational Function for CISPR25"
+          ],
+          "DOI": "10.1109/temc.2026.3740062",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Keeping Perfect Secrets"
+          ],
+          "DOI": "10.1093/9780197857472.003.0003",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Subgame Perfect Equilibrium"
+          ],
+          "DOI": "10.1142/9789819833443_0005",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Shigella's perfect storm"
+          ],
+          "DOI": "10.1016/s1473-3099(26)00294-x",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "State-space modelling of head-related transfer functions"
+          ],
+          "DOI": "10.61782/fa.2026.0662",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                18
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Classification of perfect and total perfect codes in generalized Petersen graphs"
+          ],
+          "DOI": "10.1016/j.dam.2026.08.042",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Dynamically encircling a singularity nexus for chiral state transfer"
+          ],
+          "DOI": "10.1103/tlq5-6c3f",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect nonreciprocal axion-polaritons"
+          ],
+          "DOI": "10.1103/fqtb-vgym",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Transition State Structures for Thermally Activated Single Electron Transfer Reactions"
+          ],
+          "DOI": "10.26434/chemrxiv.15014715/v1",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                21
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Mechanically Activated Triplet State Energy Transfer for Persistent Optical Recording"
+          ],
+          "DOI": "10.1002/adma.76077",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "State-conditioned residual transfer reduces TLE/SGP4 satellite-orbit error"
+          ],
+          "DOI": "10.1038/s41598-026-82644-x",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Pixel-Perfect Visual Geometry Estimation"
+          ],
+          "DOI": "10.1109/tpami.2026.3727248",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Mohammed El-Kurd, Perfect Victims"
+          ],
+          "DOI": "10.3917/rpre.240.0128",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "State transfer on unitary cayley graphs and quadratic unitary cayley graphs"
+          ],
+          "DOI": "10.1007/s11128-026-05419-3",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Fast quantum-state transfer in interacting topological Su-Schrieffer-Heeger chains"
+          ],
+          "DOI": "10.22331/q-2026-12-09-2294",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Incomplete Information-III: Perfect Bayesian Equilibrium"
+          ],
+          "DOI": "10.1142/9789819833443_0009",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "The enemy of good is perfect"
+          ],
+          "DOI": "10.1016/j.amjmed.2026.04.020",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect Days Filminde Stoacı Yaşamın İzleri"
+          ],
+          "DOI": "10.58634/felsefedunyasi.1972663",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Equitable Perfect Colorings of Archimedean Graphs"
+          ],
+          "DOI": "10.1007/978-3-032-45494-2_6",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Closed-loop interprovincial power exchange with operating-state-dependent total transfer capability"
+          ],
+          "DOI": "10.3389/fenrg.2026.2019605",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Diffusion regulated particle filtering via Bayesian transfer learning for nonlinear state estimation"
+          ],
+          "DOI": "10.1016/j.chemolab.2026.105872",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect [k]-Roman domination: Complexity and algorithms"
+          ],
+          "DOI": "10.1016/j.dam.2026.08.009",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "A multi-state joint estimation method for battery based on adaptive transfer learning"
+          ],
+          "DOI": "10.1016/j.est.2026.124197",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Possible Ground-State Hydrogen Transfer in a Cavity: Dissipative Dynamics and Resonance Phenomena"
+          ],
+          "DOI": "10.26434/chemrxiv.15014094/v1",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "State-Rate Bumpless Transfer Control for Quadrotor Systems Subject to Incomplete Statistics Information"
+          ],
+          "DOI": "10.1109/tcyb.2026.3729621",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Structured variational quantum control for spin-chain state transfer: Expressivity, trainability, and robustness"
+          ],
+          "DOI": "10.1016/j.engappai.2026.116603",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Playing with substitution in N-methyl pyridinium phenol superphotoacids to tune the interplay between intramolecular charge transfer and excited-state proton transfer"
+          ],
+          "DOI": "10.1016/j.jphotochem.2026.117427",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "QSSM-DNA: DNA pretraining and transfer in a four-qubit quantum state-space model"
+          ],
+          "DOI": "10.1088/1402-4896/aecc02",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Efficient multichannel topological state transfer in the Rice-Mele lattice with long-range hopping"
+          ],
+          "DOI": "10.1103/9821-r5wd",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Transfer calibrated mode probability learning for multiple model state estimation in dynamic process monitoring"
+          ],
+          "DOI": "10.1016/j.chemolab.2026.105886",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Analytical and Numerical Analysis of Steady-State Pennes Bioheat Transfer in Cylindrical Biological Tissue"
+          ],
+          "DOI": "10.33889/ijmems.2026.11.6.117",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "A customized perfect hashing scheme for MDPs with structured set-based state representations: achieving O(1) query complexity with zero memory waste"
+          ],
+          "DOI": "10.1007/s10878-026-01512-6",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Excited-state intramolecular proton transfer enabling a multi-resonance emitter with red-shifted emission"
+          ],
+          "DOI": "10.1016/j.dyepig.2026.114004",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Beyond the Perfect Birth: Personalising Support for Labour"
+          ],
+          "DOI": "10.47363/jwhmr/2026(5)141",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Optimal Concentration and Gradient Sensing by Perfect Monitors"
+          ],
+          "DOI": "10.1103/3f8l-5ykv",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Be watchful of “perfect mediocracy” in tourism research!"
+          ],
+          "DOI": "10.1016/j.tourman.2026.105464",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Polishing the perfect: The ambitions of smart urbanism"
+          ],
+          "DOI": "10.1016/j.cities.2026.107718",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "The Problems of Artificially Perfect and Nonmeasurable Tailoring"
+          ],
+          "DOI": "10.25148/lawrev.21.2.12",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                21
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "An Innovative Approach for Perfect Dominating Set Problem"
+          ],
+          "DOI": "10.53070/bbd.2081965",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect spin nonreciprocity in gated superconducting altermagnetic heterostructures"
+          ],
+          "DOI": "10.1038/s42005-026-02981-1",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                17
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Self-induced transfer of a topological state in a static lattice with boundary-enhanced nonlinearity"
+          ],
+          "DOI": "10.1103/dcss-kt1w",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Postselection-Free Chiral Bell-State Transfer via Dynamically Encircled Exceptional Points in Trapped Heteronuclear Ions"
+          ],
+          "DOI": "10.21203/rs.3.rs-11941866/v1",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                22
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Oxygen vacancy junctions and hydrogen-transfer pathway control in Mg-based solid-state hydrogen storage"
+          ],
+          "DOI": "10.1016/j.jcis.2026.140950",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "State-Dependent Information Transmission Between London and Shanghai Metal Futures: A Quantile Transfer Entropy Analysis"
+          ],
+          "DOI": "10.3390/e28121400",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect Subsets of the Cantor Set Avoiding Countable Sets"
+          ],
+          "DOI": "10.1007/s12045-026-2095-z",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "GENERAL HAUSDORFF AND PACKING DIMENSIONS OF HOMOGENEOUS PERFECT SETS"
+          ],
+          "DOI": "10.1142/s0218348x27500058",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                22
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect spin-resolved crossed Andreev reflection in altermagnetic nanoribbons"
+          ],
+          "DOI": "10.1088/1361-648x/aecaac",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Prescribed-Time Perfect Output Tracking Control of Hypersonic Vehicles"
+          ],
+          "DOI": "10.65904/3083-3450.2026.02.09",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "In-plane displacement measurement based on perfect vortex beam"
+          ],
+          "DOI": "10.1117/12.3122197",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Finitistic Dimension Conjectures for n-FC and Perfect Rings"
+          ],
+          "DOI": "10.1142/s1005386726000453",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Scalable Secure Multiparty Computation with Perfect Security from Preprocessing"
+          ],
+          "DOI": "10.1007/978-3-032-45166-8_13",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Correction: The Cost of Perfect Matchings in Prism Graphs"
+          ],
+          "DOI": "10.1007/s44425-026-00058-3",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "A comprehensive structural review of transfer learning strategies for lithium-ion battery state-of-charge estimation"
+          ],
+          "DOI": "10.1007/s11581-026-07716-4",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                21
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Cross-Configuration Transfer Learning Between Surface-Mounted and Cavity-Integrated PZT Sensors for Structural State Monitoring"
+          ],
+          "DOI": "10.3390/s26237692",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Mushroom body output neuron state transfer and odor decoding from target spikes in a FlyWire model"
+          ],
+          "DOI": "10.21203/rs.3.rs-11992525/v1",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "On perfect matchings, edge-colourings and eigenvalues of cubic graphs"
+          ],
+          "DOI": "10.1016/j.laa.2026.07.004",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Long-term memory for visual search targets is virtually perfect."
+          ],
+          "DOI": "10.1037/xge0002040",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                17
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Certain Operations and Applications on Fuzzy Settling Perfect Domination Set"
+          ],
+          "DOI": "10.47836/mjms.20.4.02",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Perfect strangers: moral progress, cultural evolution, and the inclusivist anomaly"
+          ],
+          "DOI": "10.1080/13869795.2026.2768798",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                14
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Acceptance and commitment coaching techniques: Values clarification – a perfect day"
+          ],
+          "DOI": "10.53841/bpstcp.2026.22.1.168",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Topologically protected zero-reflection nodes for perfect crossed Andreev reflection"
+          ],
+          "DOI": "10.1103/r747-v9zs",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Conformal optical isometries for perfect imaging in spherical absolute instruments"
+          ],
+          "DOI": "10.1088/1367-2630/aed0d6",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                18
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Machine learning surrogate modelling for enhanced heat transfer in heat exchangers: A state-of-the-art review"
+          ],
+          "DOI": "10.1016/j.egyai.2026.100931",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Gradient oxygen vacancy–mediated ion-coupled charge transfer for ultra-stable all-solid-state electrochromic smart windows"
+          ],
+          "DOI": "10.1016/j.solmat.2026.114695",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Selective model transfer for lithium-ion battery state of health estimation based on a weighted similarity metric"
+          ],
+          "DOI": "10.1016/j.est.2026.124077",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Real-space visualization of concerted electron-nuclear motion in Rydberg-state charge transfer via ultrafast electron diffraction"
+          ],
+          "DOI": "10.1103/zcxq-x58s",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                18
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "A Novel Transfer Alignment Method Based on Sawtooth Wave State Extension of a Rotational Inertial Navigation System"
+          ],
+          "DOI": "10.3390/s26248005",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                17
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "A mechanically informed transfer learning method for cross-capacity state-of-charge estimation of lithium-ion batteries"
+          ],
+          "DOI": "10.1016/j.est.2026.124457",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Time-resolved spectroscopic observation of energy transfer from chlorophyll Soret to carotenoid S2 state in photosystem-I"
+          ],
+          "DOI": "10.1038/s41467-026-79892-w",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "title": [
+            "Spin-state-mediated electron transfer in Co–Fe-sulfide-MXene heterostructures for efficient alkaline overall water splitting"
+          ],
+          "DOI": "10.1016/j.cej.2026.182954",
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "request": "https://api.openalex.org/works?filter=title.search%3Aperfect+state+transfer%2Cfrom_publication_date%3A2026-12-01%2Cto_publication_date%3A2026-12-23&per_page=100&select=display_name%2Cpublication_date%2Cdoi",
+      "status": 429,
+      "failure": "HTTPError"
+    },
+    {
+      "source": "DataCite",
+      "request": "https://api.datacite.org/dois?query=titles.title%3A%22perfect+state+transfer%22+AND+publicationYear%3A2026&page%5Bsize%5D=100",
+      "status": 200,
+      "records": [
+        [
+          "10.5281/zenodo.25065768",
+          [
+            {
+              "title": "Every admissible perfect-state-transfer time set has a connected regular oriented realisation"
+            }
+          ],
+          "2026-12-10T18:26:28Z"
+        ],
+        [
+          "10.5281/zenodo.24701724",
+          [
+            {
+              "title": "No adjacency perfect state transfer across a nontrivial bridge cut"
+            }
+          ],
+          "2026-12-01T01:25:14Z"
+        ],
+        [
+          "10.5281/zenodo.25129740",
+          [
+            {
+              "title": "Perfect state transfer on nonabelian oriented Cayley graphs: unweighted criteria, a six-vertex class and real weights"
+            }
+          ],
+          "2026-12-12T16:06:20Z"
+        ],
+        [
+          "10.48550/arxiv.2612.28782",
+          [
+            {
+              "title": "Perfect Quantum State Transfer from a Krylov-Space Perspective"
+            }
+          ],
+          "2026-12-18T06:24:12Z"
+        ],
+        [
+          "10.48550/arxiv.2612.28203",
+          [
+            {
+              "title": "Selective probabilistic perfect state transfer and realization of state-restoring operator"
+            }
+          ],
+          "2026-12-18T06:11:25Z"
+        ],
+        [
+          "10.48550/arxiv.2606.24440",
+          [
+            {
+              "title": "Perfect State Transfer on Quotient Graphs in Shunt Decomposition-Based Quantum Walks"
+            }
+          ],
+          "2026-06-24T02:13:10Z"
+        ],
+        [
+          "10.48550/arxiv.2611.32469",
+          [
+            {
+              "title": "Perfect state transfer in Grover walks on generalized Bethe trees"
+            }
+          ],
+          "2026-11-25T05:54:42Z"
+        ],
+        [
+          "10.48550/arxiv.2612.14991",
+          [
+            {
+              "title": "Perfect state transfer in oriented abelian Cayley graphs"
+            }
+          ],
+          "2026-12-10T05:56:34Z"
+        ],
+        [
+          "10.5281/zenodo.24995074",
+          [
+            {
+              "title": "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing"
+            }
+          ],
+          "2026-12-09T06:00:20Z"
+        ],
+        [
+          "10.5281/zenodo.24995075",
+          [
+            {
+              "title": "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing"
+            }
+          ],
+          "2026-12-09T06:00:19Z"
+        ],
+        [
+          "10.5281/zenodo.23409858",
+          [
+            {
+              "title": "Quantum Teleportation: Perfect State Transfer via Entanglement, Not Matter — E8 Intelligence Research"
+            }
+          ],
+          "2026-10-16T05:26:21Z"
+        ],
+        [
+          "10.5281/zenodo.24360727",
+          [
+            {
+              "title": "Advancements in Quantum Teleportation via Near-Perfect State Transfer in Cavity-Emitter Systems — E8 Intelligence Research"
+            }
+          ],
+          "2026-11-19T06:24:56Z"
+        ],
+        [
+          "10.5281/zenodo.24618572",
+          [
+            {
+              "title": "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
+            }
+          ],
+          "2026-11-28T04:35:27Z"
+        ],
+        [
+          "10.5281/zenodo.24618573",
+          [
+            {
+              "title": "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
+            }
+          ],
+          "2026-11-28T04:35:27Z"
+        ],
+        [
+          "10.48550/arxiv.2611.28984",
+          [
+            {
+              "title": "Perfect state transfer on trees in the normalized Laplacian quantum walk"
+            }
+          ],
+          "2026-11-24T08:46:36Z"
+        ],
+        [
+          "10.5281/zenodo.24453949",
+          [
+            {
+              "title": "Odd-order graphs with Laplacian perfect state transfer"
+            }
+          ],
+          "2026-11-23T03:54:40Z"
+        ],
+        [
+          "10.5281/zenodo.24453948",
+          [
+            {
+              "title": "Odd-order graphs with Laplacian perfect state transfer"
+            }
+          ],
+          "2026-11-23T03:54:40Z"
+        ],
+        [
+          "10.48550/arxiv.2605.02254",
+          [
+            {
+              "title": "A complete classification of perfect state transfer in Grover walks on Cayley graphs over dihedral groups"
+            }
+          ],
+          "2026-05-05T03:34:13Z"
+        ],
+        [
+          "10.5281/zenodo.24198362",
+          [
+            {
+              "title": "Reproducibility record: perfect state transfer on weighted trees and its tolerance budget"
+            }
+          ],
+          "2026-11-13T13:44:52Z"
+        ],
+        [
+          "10.5281/zenodo.24198363",
+          [
+            {
+              "title": "Reproducibility record: perfect state transfer on weighted trees and its tolerance budget"
+            }
+          ],
+          "2026-11-13T13:44:52Z"
+        ],
+        [
+          "10.5281/zenodo.23912139",
+          [
+            {
+              "title": "Verification archive for: Perfect state transfer from Hermitian weighing matrices: mixed Cayley graphs over groups with an abelian subgroup of index 2"
+            }
+          ],
+          "2026-11-03T08:48:30Z"
+        ],
+        [
+          "10.5281/zenodo.23912138",
+          [
+            {
+              "title": "Verification archive for: Perfect state transfer from Hermitian weighing matrices: mixed Cayley graphs over groups with an abelian subgroup of index 2"
+            }
+          ],
+          "2026-11-03T08:48:31Z"
+        ],
+        [
+          "10.48550/arxiv.2610.41572",
+          [
+            {
+              "title": "Perfect state transfer on unicyclic graphs"
+            }
+          ],
+          "2026-11-02T04:56:08Z"
+        ],
+        [
+          "10.5281/zenodo.23480937",
+          [
+            {
+              "title": "On a question of Monterde, Pal and Kirkland about adjacency perfect state transfer in blow-up graphs with a matching"
+            }
+          ],
+          "2026-10-20T15:20:36Z"
+        ],
+        [
+          "10.5281/zenodo.23480936",
+          [
+            {
+              "title": "On a question of Monterde, Pal and Kirkland about adjacency perfect state transfer in blow-up graphs with a matching"
+            }
+          ],
+          "2026-10-20T15:20:37Z"
+        ],
+        [
+          "10.5281/zenodo.23455190",
+          [
+            {
+              "title": "Perfect state transfer from a pair state to a plus state in unweighted graphs"
+            }
+          ],
+          "2026-10-20T15:20:11Z"
+        ],
+        [
+          "10.5281/zenodo.23455191",
+          [
+            {
+              "title": "Perfect state transfer from a pair state to a plus state in unweighted graphs"
+            }
+          ],
+          "2026-10-20T15:20:11Z"
+        ],
+        [
+          "10.48550/arxiv.2610.21946",
+          [
+            {
+              "title": "A complete classification of perfect state transfer in Grover walks on abelian Cayley graphs"
+            }
+          ],
+          "2026-10-16T03:02:40Z"
+        ],
+        [
+          "10.48550/arxiv.2610.08333",
+          [
+            {
+              "title": "Perfect state transfer on mixed graphs: complete classes and transfer times"
+            }
+          ],
+          "2026-10-07T02:59:50Z"
+        ],
+        [
+          "10.48550/arxiv.2609.39890",
+          [
+            {
+              "title": "Quantum State Routing and Perfect State Transfer on Signed Graphs under Environmental Noise"
+            }
+          ],
+          "2026-10-01T03:31:51Z"
+        ],
+        [
+          "10.48550/arxiv.2609.30490",
+          [
+            {
+              "title": "Construction of Partial Join Graphs with Perfect State Transfer in Shunt Decomposition-Based Quantum Walks"
+            }
+          ],
+          "2026-09-28T02:02:40Z"
+        ],
+        [
+          "10.48550/arxiv.2609.09654",
+          [
+            {
+              "title": "Perfect State Transfer from a Localised Two-Excitation State to a Dicke State via Static Spin-Network Hamiltonians"
+            }
+          ],
+          "2026-09-10T02:01:26Z"
+        ],
+        [
+          "10.48550/arxiv.2609.23633",
+          [
+            {
+              "title": "Spectral width and polynomial degree in perfect state transfer"
+            }
+          ],
+          "2026-09-22T04:07:43Z"
+        ],
+        [
+          "10.48550/arxiv.2609.18018",
+          [
+            {
+              "title": "Perfect state transfer under matrix powers: parity and spectral arithmetic"
+            }
+          ],
+          "2026-09-17T02:12:44Z"
+        ],
+        [
+          "10.48550/arxiv.2608.30347",
+          [
+            {
+              "title": "Perfect state transfer on Cayley graphs over dihedral groups: A complete and practical characterization"
+            }
+          ],
+          "2026-09-01T04:30:30Z"
+        ],
+        [
+          "10.48550/arxiv.2608.20476",
+          [
+            {
+              "title": "Perfect state transfer and Cayley presentations"
+            }
+          ],
+          "2026-08-24T01:40:44Z"
+        ],
+        [
+          "10.48550/arxiv.2608.18794",
+          [
+            {
+              "title": "Interference-engineered shortcut to perfect state transfer"
+            }
+          ],
+          "2026-08-20T02:02:46Z"
+        ],
+        [
+          "10.48550/arxiv.2608.11992",
+          [
+            {
+              "title": "Perfect State Transfer on Oriented Circulant Graphs: A Complete Classification"
+            }
+          ],
+          "2026-08-13T01:59:17Z"
+        ],
+        [
+          "10.48550/arxiv.2607.19309",
+          [
+            {
+              "title": "Perfect state transfer in Grover walks on normal Cayley graphs"
+            }
+          ],
+          "2026-07-22T02:14:09Z"
+        ],
+        [
+          "10.48550/arxiv.2605.09819",
+          [
+            {
+              "title": "Perfect state transfer in quantum photonic networks based on Fourier modes"
+            }
+          ],
+          "2026-05-12T04:23:05Z"
+        ],
+        [
+          "10.48550/arxiv.2604.02536",
+          [
+            {
+              "title": "Engineering Perfect State Transfer Graphs via Givens Transformations"
+            }
+          ],
+          "2026-04-06T01:28:34Z"
+        ]
+      ]
+    },
+    {
+      "source": "Zenodo",
+      "request": "https://zenodo.org/api/records?q=metadata.title%3A%22perfect+state+transfer%22&size=30&sort=mostrecent",
+      "status": 400,
+      "failure": "HTTPError"
+    },
+    {
+      "source": "Liu",
+      "request": "https://zenodo.org/api/records/24995075",
+      "status": 200,
+      "records": [
+        [
+          "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing",
+          "10.5281/zenodo.24995075",
+          "2026-12-09"
+        ]
+      ]
+    },
+    {
+      "source": "Liu_DOI",
+      "request": "https://api.datacite.org/dois/10.5281/zenodo.24995075",
+      "status": 200,
+      "records": [
+        [
+          "10.5281/zenodo.24995075",
+          [
+            {
+              "title": "Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing"
+            }
+          ],
+          "2026-12-09T06:00:19.000Z"
+        ]
+      ]
+    },
+    {
+      "source": "arXiv",
+      "request": "https://export.arxiv.org/api/query?search_query=all%3A%22perfect+state+transfer%22+AND+submittedDate%3A%5B202612010000+TO+202612222359%5D&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": 200,
+      "records": [
+        [
+          "Selective probabilistic perfect state transfer and realization of state-restoring operator",
+          "http://arxiv.org/abs/2612.28203v1"
+        ],
+        [
+          "Qubit Spin Chains with Synaptic Depression: Dynamical Control of State Transfer",
+          "http://arxiv.org/abs/2612.24233v1"
+        ],
+        [
+          "Edge-mediated quantum state transfer in Su-Schrieffer-Heeger chains: Resonance, scalability, and disorder compensation",
+          "http://arxiv.org/abs/2612.17290v1"
+        ],
+        [
+          "Perfect state transfer in oriented abelian Cayley graphs",
+          "http://arxiv.org/abs/2612.14991v1"
+        ],
+        [
+          "Continuous-time Riemann Quantum Walk",
+          "http://arxiv.org/abs/2612.02253v1"
+        ]
+      ]
+    }
+  ]
+}
