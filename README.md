@@ -17,8 +17,11 @@ Let $A_G$ denote the ordinary unweighted $0/1$ adjacency matrix (zero diagonal) 
 
 **Theorem 1.** Put $k = 3^{15} = 14\,348\,907$, $C_0 = 1 + 212 k^2 = 43\,648\,920\,004\,065\,589$, and $C = 2C_0 = 87\,297\,840\,008\,131\,178$. For every integer $d \ge 2$:
 1. (**Prescribed time $\pi/2$**) There exists a finite connected simple graph $G_d$ on at most $C_0 d^2$ vertices with vertices $u, v$ satisfying
+
    $$\operatorname{dist}_{G_d}(u, v) = d, \qquad U_{G_d}(\pi/2)e_u = (-\mathrm{i})^d e_v.$$
+
 2. (**Global first transfer time $\pi/2$**) There exists a finite connected simple graph $T_d$ on at most $C d^2$ vertices satisfying both equalities above such that for every $0 < t < \pi/2$, every $x, y \in V(T_d)$ (including $x = y$), and every $|\gamma| = 1$,
+
    $$U_{T_d}(t)e_x \ne \gamma e_y.$$
 
 Combined with the unrestricted $\Omega(d^2)$ lower bound of Cançado–Coutinho–Spier, the minimum order is $\Theta(d^2)$ under both the prescribed-time and global first-time requirements.
